@@ -2,7 +2,28 @@ import { motion } from "framer-motion";
 import { Briefcase, ExternalLink } from "lucide-react";
 import { goExternal } from "@/lib/utils";
 
-const projects = ["Goqii Transcriber", "CareNexus"];
+const projects = [
+  {
+    name: "Goqii Transcriber",
+    url: "https://github.com/ISHANT57/Goqii-Transcriber-",
+    points: [
+      "Turns a recorded doctor–patient consultation into a draft SOAP note, prescriptions and vitals with Gemini, for the doctor to edit and sign off",
+      "Crash-safe recording: 30-second audio chunks are saved in IndexedDB before upload, with retry and resume after a reload",
+      "Patient consent gate with an append-only log, and a Postgres job queue that retries and recovers stuck jobs",
+    ],
+    tech: ["Next.js", "Express", "Supabase", "Gemini"],
+  },
+  {
+    name: "CareNexus",
+    url: "https://github.com/ISHANT57/CareNexus",
+    points: [
+      "Multi-tenant patient management for hospital groups and clinics, with tenant scoping enforced in API middleware",
+      "Role-based access with per-module read and write permissions",
+      "Appointments, care programmes, reports, audit log and a nightly patient risk score",
+    ],
+    tech: ["React", "Express", "Prisma", "PostgreSQL"],
+  },
+];
 
 export function Experience() {
   return (
@@ -60,27 +81,40 @@ export function Experience() {
                 </div>
                 <span className="text-xs font-mono px-3 py-1.5 rounded-lg whitespace-nowrap"
                   style={{ background: "rgba(99,102,241,0.12)", color: "#a78bfa", border: "1px solid rgba(99,102,241,0.2)" }}>
-                  Jun 2026 – Aug 2026
+                  Jun 2026 – Present
                 </span>
               </div>
 
               <p className="text-sm text-foreground/55 leading-relaxed mb-5">
-                Building production healthcare software — real-time clinical transcription with
-                SOAP-note and prescription generation, and a multi-tenant hospital management platform.
+                Building healthcare software: clinical consultation transcription with SOAP-note and
+                prescription drafting, and a multi-tenant patient management platform.
               </p>
 
-              <div className="flex flex-wrap gap-2">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-foreground/60 self-center mr-1">
-                  Projects
-                </span>
+              <div className="space-y-5">
                 {projects.map((p) => (
-                  <span
-                    key={p}
-                    className="text-sm px-3 py-1.5 rounded-lg font-medium"
-                    style={{ background: "var(--s2)", border: "1px solid var(--b3)", color: "var(--t3)" }}
-                  >
-                    {p}
-                  </span>
+                  <div key={p.name} className="rounded-xl p-4" style={{ background: "var(--s2)", border: "1px solid var(--b3)" }}>
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground hover:text-indigo-400"
+                    >
+                      {p.name}
+                      <ExternalLink aria-hidden="true" className="w-3 h-3" />
+                    </a>
+                    <ul className="mt-2 space-y-1.5 list-disc pl-4 marker:text-indigo-400">
+                      {p.points.map((point) => (
+                        <li key={point} className="text-sm leading-relaxed" style={{ color: "var(--t2)" }}>{point}</li>
+                      ))}
+                    </ul>
+                    <div className="flex flex-wrap gap-2 mt-3">
+                      {p.tech.map((t) => (
+                        <span key={t} className="text-[11px] font-mono px-2.5 py-1 rounded-lg" style={{ border: "1px solid var(--b2)", color: "var(--t3)" }}>
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             </motion.div>

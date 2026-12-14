@@ -6,6 +6,15 @@ import path from "path";
 const port = Number(process.env.PORT ?? 3000);
 const basePath = process.env.BASE_PATH ?? "/";
 
+// GeeksforGeeks sends no CORS headers, so the Live stats card reads it through this path.
+const proxy = {
+  [`${basePath}gfg-api`]: {
+    target: "https://authapi.geeksforgeeks.org",
+    changeOrigin: true,
+    rewrite: (p: string) => p.replace(/^.*gfg-api/, "/api-get/user-profile-info/"),
+  },
+};
+
 export default defineConfig({
   base: basePath,
   plugins: [react(), tailwindcss()],
@@ -38,6 +47,7 @@ export default defineConfig({
   server: {
     port,
     strictPort: true,
+    proxy,
     host: "0.0.0.0",
     allowedHosts: true,
     fs: {
@@ -46,6 +56,7 @@ export default defineConfig({
   },
   preview: {
     port,
+    proxy,
     host: "0.0.0.0",
     allowedHosts: true,
   },

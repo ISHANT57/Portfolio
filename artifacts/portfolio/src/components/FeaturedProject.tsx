@@ -1,48 +1,46 @@
 import { motion } from "framer-motion";
 import { ArrowRight, ExternalLink } from "lucide-react";
-import { SiGithub, SiPython, SiFlask, SiPandas, SiNumpy } from "react-icons/si";
+import {
+  SiGithub, SiNextdotjs, SiTypescript, SiExpo, SiSupabase, SiPostgresql, SiSqlite, SiTurborepo,
+} from "react-icons/si";
 import { goExternal } from "@/lib/utils";
 import { TerminalPanel } from "./TerminalPanel";
 
-const codeSnippet = `# RAG Pipeline for Sacred Texts Q&A
-from qdrant_client import QdrantClient
-from mistral_embeddings import embed
+const codeSnippet = `-- Alarsio · Workforce: who can see a worker
+create policy workers_select on public.workers
+  for select to authenticated
+  using (
+    public.can_manage_sites(org_id)
+    or public.has_worker_access(id)
+  );
 
-client = QdrantClient(":memory:")
+-- A wage rate is never edited, only superseded
+grant insert (org_id, worker_id, rate, effective_from)
+  on public.worker_wage_rates to authenticated;
 
-def semantic_search(query: str, top_k: int = 5):
-    """Retrieve relevant passages using Mistral embeddings"""
-    query_vector = embed(query)
-    
-    results = client.search(
-        collection_name="sacred_texts",
-        query_vector=query_vector,
-        limit=top_k,
-        with_payload=True
-    )
-    
-    return [hit.payload for hit in results]
-
-def generate_answer(query: str) -> str:
-    context = semantic_search(query)
-    return rag_pipeline(query, context)`;
+-- An anonymized worker is final
+create policy workers_update on public.workers
+  for update to authenticated
+  using (public.can_manage_sites(org_id)
+         and anonymized_at is null)
+  with check (public.can_manage_sites(org_id)
+              and anonymized_at is null);`;
 
 const techStack = [
-  { name: "Python", icon: SiPython, color: "#3b82f6" },
-  { name: "Flask", icon: SiFlask, color: "#e2e8f0" },
-  { name: "Pandas", icon: SiPandas, color: "#60a5fa" },
-  { name: "NumPy", icon: SiNumpy, color: "#60a5fa" },
-  { name: "Qdrant", icon: null, color: "#a78bfa" },
-  { name: "Mistral", icon: null, color: "#f97316" },
-  { name: "RAG Pipeline", icon: null, color: "#c084fc" },
-  { name: "NLP", icon: null, color: "#34d399" },
+  { name: "Next.js", icon: SiNextdotjs, color: "#64748b" },
+  { name: "TypeScript", icon: SiTypescript, color: "#3b82f6" },
+  { name: "Expo / React Native", icon: SiExpo, color: "#64748b" },
+  { name: "Supabase", icon: SiSupabase, color: "#10b981" },
+  { name: "PostgreSQL + RLS", icon: SiPostgresql, color: "#60a5fa" },
+  { name: "SQLite", icon: SiSqlite, color: "#38bdf8" },
+  { name: "Turborepo", icon: SiTurborepo, color: "#f43f5e" },
 ];
 
 const highlights = [
-  "Multi-concurrent query handling via semantic search",
-  "High-dimensional Mistral embeddings + Qdrant vector DB",
-  "NLP-enhanced query understanding for better relevance",
-  "Flask REST API with optimized retrieval pipeline",
+  "Field app works with no internet: records queue in a SQLite outbox and sync when the network returns",
+  "Row Level Security on every table is the authorization boundary, with no custom API server",
+  "Four roles (owner, project manager, supervisor, accountant) turn site attendance into wage summaries",
+  "Team of four. My modules: Identity & Access, Workforce and, paired, Wage Summaries, plus web UI design",
 ];
 
 export function FeaturedProject() {
@@ -63,10 +61,10 @@ export function FeaturedProject() {
 
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-extrabold">
-            AI Q&amp;A for <span className="text-gradient">Sacred Texts</span>
+            Alarsio — <span className="text-gradient">Offline-First</span> Site Operations
           </h2>
           <p className="text-foreground/50 mt-4 max-w-lg mx-auto text-sm leading-relaxed">
-            The most complex system I've built — combining semantic search, vector databases, and RAG pipelines to answer questions with high relevance and accuracy.
+            Construction operations for small Indian contractors: a supervisor records the day on site without internet, and the owner gets a record they can act on. Built with a team, now in pilot.
           </p>
         </div>
 
@@ -77,14 +75,14 @@ export function FeaturedProject() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
+            className="min-w-0"
           >
-            <TerminalPanel title="rag_pipeline.py — Python">
+            <TerminalPanel title="workforce_policies.sql — PostgreSQL">
               <pre tabIndex={0} aria-label="Code sample, scrollable" className="text-[12px] leading-relaxed overflow-x-auto">
                 {codeSnippet.split("\n").map((line, i) => {
                   // Simple syntax highlighting
-                  const isComment = line.trimStart().startsWith("#");
-                  const isKeyword = /^(from|import|def|return|class)\b/.test(line.trim());
-                  const isString = line.includes('"') || line.includes("'");
+                  const isComment = line.trimStart().startsWith("--");
+                  const isKeyword = /^(create|grant|for|using|with|on)\b/.test(line.trim());
 
                   let color = "var(--t2)";
                   if (isComment) color = "rgba(99,102,241,0.6)";
@@ -111,7 +109,7 @@ export function FeaturedProject() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="space-y-8"
+            className="space-y-8 min-w-0"
           >
             {/* Architecture highlights */}
             <div>
@@ -163,10 +161,10 @@ export function FeaturedProject() {
             {/* CTA buttons */}
             <div className="flex flex-wrap gap-3 pt-2">
               <a
-                href="https://github.com/ISHANT57/Gitabot_NYD_2026"
+                href="https://github.com/alarsio-labs/alarsio-web"
                 target="_blank"
                 rel="noreferrer"
-                onClick={(e) => { e.preventDefault(); goExternal("https://github.com/ISHANT57/Gitabot_NYD_2026"); }}
+                onClick={(e) => { e.preventDefault(); goExternal("https://github.com/alarsio-labs/alarsio-web"); }}
                 className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:-translate-y-0.5 hover:scale-[1.02]"
                 style={{
                   background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
@@ -178,10 +176,10 @@ export function FeaturedProject() {
                 <SiGithub aria-hidden="true" className="w-4 h-4" /> View Source
               </a>
               <a
-                href="https://gitabot-hl2n.onrender.com/"
+                href="https://www.alarsio.com/"
                 target="_blank"
                 rel="noreferrer"
-                onClick={(e) => { e.preventDefault(); goExternal("https://gitabot-hl2n.onrender.com/"); }}
+                onClick={(e) => { e.preventDefault(); goExternal("https://www.alarsio.com/"); }}
                 className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:-translate-y-0.5"
                 style={{
                   background: "var(--s2)",
@@ -190,7 +188,7 @@ export function FeaturedProject() {
                 }}
                 data-testid="link-featured-demo"
               >
-                <ExternalLink className="w-4 h-4" /> Live Demo
+                <ExternalLink className="w-4 h-4" /> Visit alarsio.com
               </a>
             </div>
           </motion.div>
