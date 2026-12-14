@@ -4,27 +4,12 @@ import {
   SiGithub, SiNextdotjs, SiTypescript, SiExpo, SiSupabase, SiPostgresql, SiSqlite, SiTurborepo,
 } from "react-icons/si";
 import { goExternal } from "@/lib/utils";
-import { TerminalPanel } from "./TerminalPanel";
 
-const codeSnippet = `-- Alarsio · Workforce: who can see a worker
-create policy workers_select on public.workers
-  for select to authenticated
-  using (
-    public.can_manage_sites(org_id)
-    or public.has_worker_access(id)
-  );
-
--- A wage rate is never edited, only superseded
-grant insert (org_id, worker_id, rate, effective_from)
-  on public.worker_wage_rates to authenticated;
-
--- An anonymized worker is final
-create policy workers_update on public.workers
-  for update to authenticated
-  using (public.can_manage_sites(org_id)
-         and anonymized_at is null)
-  with check (public.can_manage_sites(org_id)
-              and anonymized_at is null);`;
+// Businesses that confirmed their use of Alarsio and agreed to be named (November 2026).
+const users = [
+  { name: "Manchitra Architects", dailyUsers: 2 },
+  { name: "BuildBoom Constructions", dailyUsers: 10 },
+];
 
 const techStack = [
   { name: "Next.js", icon: SiNextdotjs, color: "#64748b" },
@@ -69,38 +54,48 @@ export function FeaturedProject() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-12">
-          {/* Left — terminal code */}
+          {/* Left — product preview and who uses it */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="min-w-0"
+            className="min-w-0 space-y-6"
           >
-            <TerminalPanel title="workforce_policies.sql — PostgreSQL">
-              <pre tabIndex={0} aria-label="Code sample, scrollable" className="text-[12px] leading-relaxed overflow-x-auto">
-                {codeSnippet.split("\n").map((line, i) => {
-                  // Simple syntax highlighting
-                  const isComment = line.trimStart().startsWith("--");
-                  const isKeyword = /^(create|grant|for|using|with|on)\b/.test(line.trim());
+            <a
+              href="https://www.alarsio.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="glass-card rounded-2xl overflow-hidden block transition-transform hover:-translate-y-1"
+            >
+              <div className="flex items-center gap-3 px-4 py-3" style={{ borderBottom: "1px solid var(--b3)" }}>
+                <span aria-hidden="true" className="flex gap-1.5">
+                  {["#FF5F57", "#FEBC2E", "#28C840"].map((c) => (
+                    <span key={c} className="w-2.5 h-2.5 rounded-full" style={{ background: c }} />
+                  ))}
+                </span>
+                <span className="text-xs font-mono" style={{ color: "var(--t4)" }}>alarsio.com</span>
+                <span className="ml-auto text-[10px] font-mono tracking-widest" style={{ color: "var(--t4)" }}>PREVIEW</span>
+              </div>
+              <img
+                src="/screenshots/alarsio.jpg"
+                alt="Alarsio home page"
+                loading="lazy"
+                className="w-full aspect-[788/500] object-cover object-left"
+              />
+            </a>
 
-                  let color = "var(--t2)";
-                  if (isComment) color = "rgba(99,102,241,0.6)";
-                  else if (isKeyword) color = "#c084fc";
-
-                  return (
-                    <div key={i} className="flex">
-                      <span className="select-none w-7 shrink-0 text-right mr-4 text-[10px]"
-                        style={{ color: "var(--t6)", lineHeight: "1.75" }}>
-                        {i + 1}
-                      </span>
-                      <span style={{ color }}>{line || " "}</span>
-                    </div>
-                  );
-                })}
-                <div className="inline-block w-2 h-4 mt-1 animate-pulse" style={{ background: "#a78bfa" }} />
-              </pre>
-            </TerminalPanel>
+            <div>
+              <h3 className="text-sm font-mono text-foreground/60 mb-3 tracking-widest">IN DAILY USE SINCE 6 NOV 2026</h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {users.map((u) => (
+                  <li key={u.name} className="rounded-xl p-4" style={{ background: "var(--s2)", border: "1px solid var(--b3)" }}>
+                    <p className="text-sm font-semibold" style={{ color: "var(--t1)" }}>{u.name}</p>
+                    <p className="text-xs mt-1" style={{ color: "var(--t4)" }}>Lucknow · about {u.dailyUsers} daily users</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </motion.div>
 
           {/* Right — details */}

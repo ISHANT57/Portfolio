@@ -49,7 +49,7 @@ export function Navbar() {
     { name: "EXPERIENCE", id: "experience" },
     { name: "SKILLS", id: "skills" },
     { name: "PROJECTS", id: "projects" },
-    { name: "LIVE STATS", id: "stats" },
+    { name: "ACTIVITY", id: "stats" },
     { name: "CONTACT", id: "contact" },
   ];
 

@@ -32,8 +32,6 @@ export interface LeetCodeData {
   easy: { solved: number; total: number };
   medium: { solved: number; total: number };
   hard: { solved: number; total: number };
-  /** Unix seconds (start of day, UTC) -> submissions that day */
-  calendar: Record<string, number>;
 }
 
 export interface GfgData {
@@ -88,7 +86,6 @@ function parseLeetCode(j: any): LeetCodeData {
   const all = (rows: any[] | undefined) => rows?.find((r) => r.difficulty === "All")?.submissions as number | undefined;
   const accepted = all(j.matchedUserStats?.acSubmissionNum);
   const submitted = all(j.matchedUserStats?.totalSubmissionNum);
-  const calendar = typeof j.submissionCalendar === "string" ? JSON.parse(j.submissionCalendar) : j.submissionCalendar;
 
   return {
     solved: j.totalSolved,
@@ -97,7 +94,6 @@ function parseLeetCode(j: any): LeetCodeData {
     easy: { solved: j.easySolved, total: j.totalEasy },
     medium: { solved: j.mediumSolved, total: j.totalMedium },
     hard: { solved: j.hardSolved, total: j.totalHard },
-    calendar: calendar ?? {},
   };
 }
 
