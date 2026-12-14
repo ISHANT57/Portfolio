@@ -197,7 +197,7 @@ export function Hero() {
             <div className="grid grid-cols-3 gap-6 mt-6 pt-6 w-full border-t" style={{ borderColor: "var(--b4)" }}>
               {[
                 { label: "PROJECTS", counter: <AnimatedCounter to={10} suffix="+" /> },
-                { label: "GPA", counter: <AnimatedCounter to={7.94} decimals={2} /> },
+                { label: "GPA", counter: <AnimatedCounter to={8} decimals={1} suffix="+" /> },
                 { label: "SCHOLARSHIP", counter: <AnimatedCounter to={100} suffix="%" /> },
               ].map((stat, i) => (
                 <motion.div

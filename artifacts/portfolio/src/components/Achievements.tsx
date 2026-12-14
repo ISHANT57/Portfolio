@@ -62,7 +62,7 @@ export function Achievements() {
                   <div className="flex items-center gap-3">
                     <span className="text-sm font-mono px-3 py-1.5 rounded-lg font-semibold"
                       style={{ background: "rgba(var(--ac-1-rgb),0.12)", color: "var(--ac-ink)", border: "1px solid rgba(var(--ac-1-rgb),0.2)" }}>
-                      GPA: 7.94
+                      GPA: 8.0+
                     </span>
                     <span className="text-xs text-foreground/60 font-mono">/ 10.0</span>
                   </div>

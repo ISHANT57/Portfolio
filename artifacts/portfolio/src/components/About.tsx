@@ -57,7 +57,7 @@ export function About() {
                   Expected completion May 2027
                 </p>
                 <p className="text-sm font-mono mt-1 font-semibold" style={{ color: "var(--ac-ink)" }}>
-                  GPA: 7.94 / 10
+                  GPA: 8.0+ / 10
                 </p>
               </div>
             </motion.div>
@@ -110,7 +110,7 @@ export function About() {
                   {"  "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"education"</span><span style={{ color: "var(--t5)" }}>: {"{"}</span>{"\n"}
                   {"    "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"degree"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }}>"B.Tech CS"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
                   {"    "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"university"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }}>"Sitare University with SRMU"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
-                  {"    "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"gpa"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "var(--ac-3)" }}>7.94</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
+                  {"    "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"gpa"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "var(--ac-3)" }}>"8.0+"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
                   {"    "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"graduation"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }}>"May 2027"</span>{"\n"}
                   {"  "}<span style={{ color: "var(--t5)" }}>{"}"}</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
                   {"  "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"scholarship"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "var(--ac-3)" }}>true</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
