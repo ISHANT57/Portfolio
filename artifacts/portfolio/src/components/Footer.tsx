@@ -22,7 +22,7 @@ const SOCIALS = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }} data-testid="footer">
+    <footer className="relative overflow-hidden" style={{ borderTop: "1px solid rgba(var(--ink-rgb),0.06)" }} data-testid="footer">
       <div className="orb w-[500px] h-[300px] bg-violet-600/6 bottom-0 left-1/2 -translate-x-1/2 pointer-events-none" />
 
       <div className="container mx-auto px-4 md:px-8 py-16">
@@ -38,13 +38,13 @@ export function Footer() {
             <div className="flex items-center gap-3 mb-5">
               <div
                 className="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm text-white"
-                style={{ background: "linear-gradient(135deg, #6366f1, #8b5cf6)", boxShadow: "0 0 20px rgba(99,102,241,0.35)" }}
+                style={{ background: "linear-gradient(135deg, var(--ac-1), var(--ac-2))", boxShadow: "0 0 20px rgba(var(--ac-1-rgb),0.35)" }}
               >
                 IB
               </div>
-              <span className="font-bold text-base" style={{ color: "rgba(255,255,255,0.9)" }}>Ishant Bhoyar</span>
+              <span className="font-bold text-base" style={{ color: "rgba(var(--ink-rgb),0.9)" }}>Ishant Bhoyar</span>
             </div>
-            <p className="text-sm leading-relaxed max-w-xs" style={{ color: "rgba(255,255,255,0.62)" }}>
+            <p className="text-sm leading-relaxed max-w-xs" style={{ color: "rgba(var(--ink-rgb),0.62)" }}>
               CS undergrad & Full Stack + AI Engineer dedicated to crafting immersive, high-performance
               digital experiences with cutting-edge technology.
             </p>
@@ -58,7 +58,7 @@ export function Footer() {
             transition={{ duration: 0.5, delay: 0.1 }}
           >
             <p className="text-[11px] font-mono font-semibold tracking-[0.18em] uppercase mb-5"
-              style={{ color: "rgba(255,255,255,0.62)" }}>
+              style={{ color: "rgba(var(--ink-rgb),0.62)" }}>
               Navigation
             </p>
             <ul className="space-y-3">
@@ -66,8 +66,8 @@ export function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-sm transition-colors duration-200 hover:text-white"
-                    style={{ color: "rgba(255,255,255,0.5)" }}
+                    className="text-sm transition-colors duration-200 hover:text-foreground"
+                    style={{ color: "rgba(var(--ink-rgb),0.5)" }}
                   >
                     {link.label}
                   </a>
@@ -84,20 +84,20 @@ export function Footer() {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <p className="text-[11px] font-mono font-semibold tracking-[0.18em] uppercase mb-5"
-              style={{ color: "rgba(255,255,255,0.62)" }}>
+              style={{ color: "rgba(var(--ink-rgb),0.62)" }}>
               Connect
             </p>
             <div className="space-y-3 mb-7">
               <button
                 onClick={() => { navigator.clipboard.writeText("ishantbhoyar59@gmail.com"); }}
-                className="flex items-center gap-2.5 text-sm transition-colors duration-200 hover:text-white group"
-                style={{ color: "rgba(255,255,255,0.5)" }}
+                className="flex items-center gap-2.5 text-sm transition-colors duration-200 hover:text-foreground group"
+                style={{ color: "rgba(var(--ink-rgb),0.5)" }}
                 title="Click to copy"
               >
                 <Mail className="w-3.5 h-3.5 shrink-0 group-hover:text-violet-400 transition-colors" />
                 ishantbhoyar59@gmail.com
               </button>
-              <div className="flex items-center gap-2.5 text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>
+              <div className="flex items-center gap-2.5 text-sm" style={{ color: "rgba(var(--ink-rgb),0.5)" }}>
                 <Phone className="w-3.5 h-3.5 shrink-0" />
                 +91 7798881236
               </div>
@@ -116,19 +116,19 @@ export function Footer() {
                     onClick={() => goExternal(s.href)}
                     className="w-9 h-9 rounded-xl flex items-center justify-center transition-colors duration-200"
                     style={{
-                      background: "rgba(255,255,255,0.05)",
-                      border: "1px solid rgba(255,255,255,0.08)",
-                      color: "rgba(255,255,255,0.62)",
+                      background: "rgba(var(--ink-rgb),0.05)",
+                      border: "1px solid rgba(var(--ink-rgb),0.08)",
+                      color: "rgba(var(--ink-rgb),0.62)",
                     }}
                     onMouseEnter={e => {
-                      (e.currentTarget as HTMLButtonElement).style.background = `${s.color}15`;
-                      (e.currentTarget as HTMLButtonElement).style.borderColor = `${s.color}40`;
+                      (e.currentTarget as HTMLButtonElement).style.background = `color-mix(in srgb, ${s.color} 8%, transparent)`;
+                      (e.currentTarget as HTMLButtonElement).style.borderColor = `color-mix(in srgb, ${s.color} 25%, transparent)`;
                       (e.currentTarget as HTMLButtonElement).style.color = s.color;
                     }}
                     onMouseLeave={e => {
-                      (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.05)";
-                      (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.08)";
-                      (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.45)";
+                      (e.currentTarget as HTMLButtonElement).style.background = "rgba(var(--ink-rgb),0.05)";
+                      (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(var(--ink-rgb),0.08)";
+                      (e.currentTarget as HTMLButtonElement).style.color = "rgba(var(--ink-rgb),0.45)";
                     }}
                     aria-label={s.label}
                     title={s.label}
@@ -144,7 +144,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div
           className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-8 text-xs font-mono"
-          style={{ borderTop: "1px solid rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.62)" }}
+          style={{ borderTop: "1px solid rgba(var(--ink-rgb),0.06)", color: "rgba(var(--ink-rgb),0.62)" }}
         >
           <span>© {new Date().getFullYear()} Ishant Bhoyar. All rights reserved.</span>
           <span className="flex items-center gap-1">

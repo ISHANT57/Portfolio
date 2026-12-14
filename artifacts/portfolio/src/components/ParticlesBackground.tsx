@@ -9,6 +9,9 @@ interface Particle {
   opacity: number;
 }
 
+// Canvas cannot use CSS variables, so read the current theme's value.
+const accent = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
 export function ParticlesBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animRef = useRef<number>(0);
@@ -88,7 +91,7 @@ export function ParticlesBackground() {
         // Draw particle
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(139,92,246,${p.opacity})`;
+        ctx.fillStyle = `rgba(${accent("--ac-2-rgb")},${p.opacity})`;
         ctx.fill();
 
         // Draw connections
@@ -102,7 +105,7 @@ export function ParticlesBackground() {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(99,102,241,${alpha})`;
+            ctx.strokeStyle = `rgba(${accent("--ac-1-rgb")},${alpha})`;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }

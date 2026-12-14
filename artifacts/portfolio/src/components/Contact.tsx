@@ -13,7 +13,7 @@ const directContacts = [
     icon: Mail,
     label: "EMAIL",
     value: "ishantbhoyar59@gmail.com",
-    color: "#7C5CFC",
+    color: "var(--ac-form)",
     action: "copy",
     testId: "contact-email",
   },
@@ -21,7 +21,7 @@ const directContacts = [
     icon: Phone,
     label: "PHONE",
     value: "+91 7798881236",
-    color: "#a78bfa",
+    color: "var(--ac-ink)",
     action: "tel:+917798881236",
     testId: "contact-phone",
   },
@@ -122,7 +122,7 @@ export function Contact() {
           <h2 className="text-3xl md:text-5xl font-extrabold mt-2">
             Let's <span className="text-gradient">Connect</span>
           </h2>
-          <p className="mt-4 text-sm max-w-md mx-auto leading-relaxed" style={{ color: "rgba(255,255,255,0.62)" }}>
+          <p className="mt-4 text-sm max-w-md mx-auto leading-relaxed" style={{ color: "rgba(var(--ink-rgb),0.62)" }}>
             Have a project in mind or just want to say hi? I'm always open to discussing new
             opportunities and creative ideas.
           </p>
@@ -138,14 +138,14 @@ export function Contact() {
             transition={{ duration: 0.55 }}
             className="rounded-2xl p-8"
             style={{
-              background: "rgba(12,12,22,0.85)",
-              border: "1px solid rgba(255,255,255,0.07)",
+              background: "var(--surface-solid)",
+              border: "1px solid rgba(var(--ink-rgb),0.07)",
               boxShadow: "0 8px 40px rgba(0,0,0,0.35)",
             }}
           >
             <div className="mb-6">
-              <h3 className="text-xl font-bold" style={{ color: "rgba(255,255,255,0.92)" }}>Send a Message</h3>
-              <p className="text-sm mt-1" style={{ color: "rgba(255,255,255,0.62)" }}>I'll get back to you within 24 hours.</p>
+              <h3 className="text-xl font-bold" style={{ color: "rgba(var(--ink-rgb),0.92)" }}>Send a Message</h3>
+              <p className="text-sm mt-1" style={{ color: "rgba(var(--ink-rgb),0.62)" }}>I'll get back to you within 24 hours.</p>
             </div>
 
             <AnimatePresence mode="wait">
@@ -160,14 +160,14 @@ export function Contact() {
                     style={{ background: "rgba(74,222,128,0.12)", border: "1px solid rgba(74,222,128,0.25)" }}>
                     <Check className="w-8 h-8" style={{ color: "#4ade80" }} />
                   </div>
-                  <p className="text-lg font-bold" style={{ color: "rgba(255,255,255,0.9)" }}>Message Sent!</p>
-                  <p className="text-sm text-center" style={{ color: "rgba(255,255,255,0.62)" }}>
+                  <p className="text-lg font-bold" style={{ color: "rgba(var(--ink-rgb),0.9)" }}>Message Sent!</p>
+                  <p className="text-sm text-center" style={{ color: "rgba(var(--ink-rgb),0.62)" }}>
                     Thanks {form.name}! I'll be in touch soon.
                   </p>
                   <button
                     onClick={() => { setSubmitted(false); setForm({ name: "", email: "", message: "" }); }}
                     className="mt-2 text-xs font-mono px-4 py-2 rounded-lg transition-all hover:opacity-80"
-                    style={{ background: "rgba(124,92,252,0.15)", color: "#a78bfa", border: "1px solid rgba(124,92,252,0.25)" }}
+                    style={{ background: "rgba(var(--ac-glow-rgb),0.15)", color: "var(--ac-ink)", border: "1px solid rgba(var(--ac-glow-rgb),0.25)" }}
                   >
                     Send another
                   </button>
@@ -177,7 +177,7 @@ export function Contact() {
                   {/* Name */}
                   <div>
                     <label className="flex items-center gap-2 text-[11px] font-mono font-semibold mb-2 tracking-widest"
-                      style={{ color: "#7C5CFC" }}>
+                      style={{ color: "var(--ac-form)" }}>
                       <User className="w-3 h-3" /> YOUR NAME
                     </label>
                     <input
@@ -188,20 +188,20 @@ export function Contact() {
                       required
                       className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all"
                       style={{
-                        background: "rgba(255,255,255,0.04)",
-                        border: "1px solid rgba(255,255,255,0.08)",
-                        color: "rgba(255,255,255,0.85)",
-                        borderLeft: "2px solid #7C5CFC",
+                        background: "rgba(var(--ink-rgb),0.04)",
+                        border: "1px solid rgba(var(--ink-rgb),0.08)",
+                        color: "rgba(var(--ink-rgb),0.85)",
+                        borderLeft: "2px solid var(--ac-form)",
                       }}
-                      onFocus={e => { (e.target as HTMLInputElement).style.borderColor = "#7C5CFC60"; (e.target as HTMLInputElement).style.boxShadow = "0 0 0 2px rgba(124,92,252,0.12)"; }}
-                      onBlur={e => { (e.target as HTMLInputElement).style.borderColor = "rgba(255,255,255,0.08)"; (e.target as HTMLInputElement).style.borderLeft = "2px solid #7C5CFC"; (e.target as HTMLInputElement).style.boxShadow = "none"; }}
+                      onFocus={e => { (e.target as HTMLInputElement).style.borderColor = "color-mix(in srgb, var(--ac-form) 38%, transparent)"; (e.target as HTMLInputElement).style.boxShadow = "0 0 0 2px rgba(var(--ac-glow-rgb),0.12)"; }}
+                      onBlur={e => { (e.target as HTMLInputElement).style.borderColor = "rgba(var(--ink-rgb),0.08)"; (e.target as HTMLInputElement).style.borderLeft = "2px solid var(--ac-form)"; (e.target as HTMLInputElement).style.boxShadow = "none"; }}
                     />
                   </div>
 
                   {/* Email */}
                   <div>
                     <label className="flex items-center gap-2 text-[11px] font-mono font-semibold mb-2 tracking-widest"
-                      style={{ color: "rgba(255,255,255,0.62)" }}>
+                      style={{ color: "rgba(var(--ink-rgb),0.62)" }}>
                       <Mail className="w-3 h-3" /> YOUR EMAIL
                     </label>
                     <input
@@ -212,19 +212,19 @@ export function Contact() {
                       required
                       className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all"
                       style={{
-                        background: "rgba(255,255,255,0.04)",
-                        border: "1px solid rgba(255,255,255,0.08)",
-                        color: "rgba(255,255,255,0.85)",
+                        background: "rgba(var(--ink-rgb),0.04)",
+                        border: "1px solid rgba(var(--ink-rgb),0.08)",
+                        color: "rgba(var(--ink-rgb),0.85)",
                       }}
-                      onFocus={e => { (e.target as HTMLInputElement).style.borderColor = "#7C5CFC60"; (e.target as HTMLInputElement).style.boxShadow = "0 0 0 2px rgba(124,92,252,0.12)"; }}
-                      onBlur={e => { (e.target as HTMLInputElement).style.borderColor = "rgba(255,255,255,0.08)"; (e.target as HTMLInputElement).style.boxShadow = "none"; }}
+                      onFocus={e => { (e.target as HTMLInputElement).style.borderColor = "color-mix(in srgb, var(--ac-form) 38%, transparent)"; (e.target as HTMLInputElement).style.boxShadow = "0 0 0 2px rgba(var(--ac-glow-rgb),0.12)"; }}
+                      onBlur={e => { (e.target as HTMLInputElement).style.borderColor = "rgba(var(--ink-rgb),0.08)"; (e.target as HTMLInputElement).style.boxShadow = "none"; }}
                     />
                   </div>
 
                   {/* Message */}
                   <div>
                     <label className="flex items-center gap-2 text-[11px] font-mono font-semibold mb-2 tracking-widest"
-                      style={{ color: "rgba(255,255,255,0.62)" }}>
+                      style={{ color: "rgba(var(--ink-rgb),0.62)" }}>
                       <MessageSquare className="w-3 h-3" /> YOUR MESSAGE
                     </label>
                     <textarea
@@ -235,12 +235,12 @@ export function Contact() {
                       required
                       className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all resize-none"
                       style={{
-                        background: "rgba(255,255,255,0.04)",
-                        border: "1px solid rgba(255,255,255,0.08)",
-                        color: "rgba(255,255,255,0.85)",
+                        background: "rgba(var(--ink-rgb),0.04)",
+                        border: "1px solid rgba(var(--ink-rgb),0.08)",
+                        color: "rgba(var(--ink-rgb),0.85)",
                       }}
-                      onFocus={e => { (e.target as HTMLTextAreaElement).style.borderColor = "#7C5CFC60"; (e.target as HTMLTextAreaElement).style.boxShadow = "0 0 0 2px rgba(124,92,252,0.12)"; }}
-                      onBlur={e => { (e.target as HTMLTextAreaElement).style.borderColor = "rgba(255,255,255,0.08)"; (e.target as HTMLTextAreaElement).style.boxShadow = "none"; }}
+                      onFocus={e => { (e.target as HTMLTextAreaElement).style.borderColor = "color-mix(in srgb, var(--ac-form) 38%, transparent)"; (e.target as HTMLTextAreaElement).style.boxShadow = "0 0 0 2px rgba(var(--ac-glow-rgb),0.12)"; }}
+                      onBlur={e => { (e.target as HTMLTextAreaElement).style.borderColor = "rgba(var(--ink-rgb),0.08)"; (e.target as HTMLTextAreaElement).style.boxShadow = "none"; }}
                     />
                   </div>
 
@@ -249,12 +249,12 @@ export function Contact() {
                     type="submit"
                     className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
                     style={{
-                      background: "rgba(255,255,255,0.06)",
-                      border: "1px solid rgba(255,255,255,0.12)",
-                      color: "rgba(255,255,255,0.9)",
+                      background: "rgba(var(--ink-rgb),0.06)",
+                      border: "1px solid rgba(var(--ink-rgb),0.12)",
+                      color: "rgba(var(--ink-rgb),0.9)",
                     }}
-                    onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(124,92,252,0.15)"; (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(124,92,252,0.4)"; (e.currentTarget as HTMLButtonElement).style.color = "#c4b5fd"; }}
-                    onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.06)"; (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.12)"; (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.9)"; }}
+                    onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(var(--ac-glow-rgb),0.15)"; (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(var(--ac-glow-rgb),0.4)"; (e.currentTarget as HTMLButtonElement).style.color = "var(--ac-soft)"; }}
+                    onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(var(--ink-rgb),0.06)"; (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(var(--ink-rgb),0.12)"; (e.currentTarget as HTMLButtonElement).style.color = "rgba(var(--ink-rgb),0.9)"; }}
                     data-testid="contact-send"
                   >
                     {sending ? <><Loader2 className="w-4 h-4 animate-spin" /> SENDING…</> : <>SEND MESSAGE <Send className="w-4 h-4" /></>}
@@ -275,8 +275,8 @@ export function Contact() {
             {/* Direct Contact */}
             <div>
               <div className="flex items-center gap-2 mb-5">
-                <Send className="w-4 h-4" style={{ color: "#7C5CFC" }} />
-                <h3 className="text-base font-bold" style={{ color: "rgba(255,255,255,0.9)" }}>Direct Contact</h3>
+                <Send className="w-4 h-4" style={{ color: "var(--ac-form)" }} />
+                <h3 className="text-base font-bold" style={{ color: "rgba(var(--ink-rgb),0.9)" }}>Direct Contact</h3>
               </div>
               <div className="space-y-3">
                 {directContacts.map((item, i) => {
@@ -292,25 +292,25 @@ export function Contact() {
                       transition={{ duration: 0.35, delay: i * 0.07 }}
                       className="flex items-center gap-4 px-5 py-4 rounded-xl cursor-pointer transition-all duration-200 group"
                       style={{
-                        background: "rgba(12,12,22,0.85)",
-                        border: "1px solid rgba(255,255,255,0.07)",
+                        background: "var(--surface-solid)",
+                        border: "1px solid rgba(var(--ink-rgb),0.07)",
                       }}
                       onClick={() => {
                         if (isEmail) handleEmailCopy();
                         else if (item.action && item.action.startsWith("tel:")) goExternal(item.action);
                       }}
                       onMouseEnter={e => {
-                        (e.currentTarget as HTMLDivElement).style.borderColor = `${item.color}40`;
-                        (e.currentTarget as HTMLDivElement).style.background = `${item.color}08`;
+                        (e.currentTarget as HTMLDivElement).style.borderColor = `color-mix(in srgb, ${item.color} 25%, transparent)`;
+                        (e.currentTarget as HTMLDivElement).style.background = `color-mix(in srgb, ${item.color} 3%, transparent)`;
                       }}
                       onMouseLeave={e => {
-                        (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(255,255,255,0.07)";
-                        (e.currentTarget as HTMLDivElement).style.background = "rgba(12,12,22,0.85)";
+                        (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(var(--ink-rgb),0.07)";
+                        (e.currentTarget as HTMLDivElement).style.background = "var(--surface-solid)";
                       }}
                       data-testid={item.testId}
                     >
                       <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-110"
-                        style={{ background: `${item.color}14`, border: `1px solid ${item.color}28`, color: item.color }}>
+                        style={{ background: `color-mix(in srgb, ${item.color} 8%, transparent)`, border: `1px solid color-mix(in srgb, ${item.color} 16%, transparent)`, color: item.color }}>
                         <AnimatePresence mode="wait" initial={false}>
                           {isEmail && copied ? (
                             <motion.span key="check" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={{ duration: 0.15 }}>
@@ -324,9 +324,9 @@ export function Contact() {
                         </AnimatePresence>
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[10px] font-mono tracking-widest mb-0.5" style={{ color: "rgba(255,255,255,0.62)" }}>{item.label}</p>
-                        <p className="text-sm font-semibold truncate transition-colors duration-200 group-hover:text-white"
-                          style={{ color: isEmail && copied ? "#4ade80" : "rgba(255,255,255,0.8)" }}>
+                        <p className="text-[10px] font-mono tracking-widest mb-0.5" style={{ color: "rgba(var(--ink-rgb),0.62)" }}>{item.label}</p>
+                        <p className="text-sm font-semibold truncate transition-colors duration-200 group-hover:text-foreground"
+                          style={{ color: isEmail && copied ? "#4ade80" : "rgba(var(--ink-rgb),0.8)" }}>
                           {isEmail && copied ? "Copied!" : item.value}
                         </p>
                       </div>
@@ -338,7 +338,7 @@ export function Contact() {
 
             {/* Social Presence */}
             <div>
-              <h3 className="text-base font-bold mb-5" style={{ color: "rgba(255,255,255,0.9)" }}>Social Presence</h3>
+              <h3 className="text-base font-bold mb-5" style={{ color: "rgba(var(--ink-rgb),0.9)" }}>Social Presence</h3>
               <div className="flex items-center gap-3">
                 {socials.map(social => {
                   const Icon = social.icon;
@@ -351,19 +351,19 @@ export function Contact() {
                       onClick={() => goExternal(social.href)}
                       className="w-12 h-12 rounded-full flex items-center justify-center transition-colors duration-200"
                       style={{
-                        background: "rgba(255,255,255,0.05)",
-                        border: "1px solid rgba(255,255,255,0.08)",
-                        color: "rgba(255,255,255,0.55)",
+                        background: "rgba(var(--ink-rgb),0.05)",
+                        border: "1px solid rgba(var(--ink-rgb),0.08)",
+                        color: "rgba(var(--ink-rgb),0.55)",
                       }}
                       onMouseEnter={e => {
-                        (e.currentTarget as HTMLButtonElement).style.background = `${social.color}15`;
-                        (e.currentTarget as HTMLButtonElement).style.borderColor = `${social.color}40`;
+                        (e.currentTarget as HTMLButtonElement).style.background = `color-mix(in srgb, ${social.color} 8%, transparent)`;
+                        (e.currentTarget as HTMLButtonElement).style.borderColor = `color-mix(in srgb, ${social.color} 25%, transparent)`;
                         (e.currentTarget as HTMLButtonElement).style.color = social.color;
                       }}
                       onMouseLeave={e => {
-                        (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.05)";
-                        (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.08)";
-                        (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.55)";
+                        (e.currentTarget as HTMLButtonElement).style.background = "rgba(var(--ink-rgb),0.05)";
+                        (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(var(--ink-rgb),0.08)";
+                        (e.currentTarget as HTMLButtonElement).style.color = "rgba(var(--ink-rgb),0.55)";
                       }}
                       title={social.label}
                       aria-label={social.label}

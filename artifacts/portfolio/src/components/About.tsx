@@ -37,13 +37,13 @@ export function About() {
               className="glass-card rounded-2xl p-6 mb-4 relative overflow-hidden"
             >
               <div className="absolute top-0 left-0 w-1 h-full rounded-l-2xl"
-                style={{ background: "linear-gradient(180deg, #6366f1, #8b5cf6, #a855f7)" }} />
+                style={{ background: "linear-gradient(180deg, var(--ac-1), var(--ac-2), var(--ac-3))" }} />
               <div className="absolute top-0 right-0 w-40 h-40 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none"
-                style={{ background: "radial-gradient(circle, rgba(99,102,241,0.06) 0%, transparent 70%)" }} />
+                style={{ background: "radial-gradient(circle, rgba(var(--ac-1-rgb),0.06) 0%, transparent 70%)" }} />
               <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
                 <h3 className="text-base font-bold text-foreground">B.Tech Computer Science</h3>
                 <span className="text-xs font-mono px-2.5 py-1 rounded-full"
-                  style={{ background: "rgba(99,102,241,0.12)", color: "#a78bfa", border: "1px solid rgba(99,102,241,0.2)" }}>
+                  style={{ background: "rgba(var(--ac-1-rgb),0.12)", color: "var(--ac-ink)", border: "1px solid rgba(var(--ac-1-rgb),0.2)" }}>
                   2023 → 2027
                 </span>
               </div>
@@ -56,7 +56,7 @@ export function About() {
                   <Calendar className="w-3.5 h-3.5 shrink-0" />
                   Expected completion May 2027
                 </p>
-                <p className="text-sm font-mono mt-1 font-semibold" style={{ color: "#a78bfa" }}>
+                <p className="text-sm font-mono mt-1 font-semibold" style={{ color: "var(--ac-ink)" }}>
                   GPA: 7.94 / 10
                 </p>
               </div>
@@ -98,7 +98,7 @@ export function About() {
             className="relative"
           >
             <div className="absolute inset-0 blur-3xl -z-10 pointer-events-none"
-              style={{ background: "radial-gradient(ellipse at 60% 50%, rgba(99,102,241,0.12) 0%, transparent 70%)" }} />
+              style={{ background: "radial-gradient(ellipse at 60% 50%, rgba(var(--ac-1-rgb),0.12) 0%, transparent 70%)" }} />
 
             <TerminalPanel title="ishant@portfolio:~$ cat about.json">
               <pre tabIndex={0} aria-label="Code sample, scrollable" className="text-[13px] leading-relaxed overflow-x-auto">
@@ -110,19 +110,19 @@ export function About() {
                   {"  "}<span style={{ color: "#60a5fa" }}>"education"</span><span style={{ color: "var(--t5)" }}>: {"{"}</span>{"\n"}
                   {"    "}<span style={{ color: "#60a5fa" }}>"degree"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "#4ade80" }}>"B.Tech CS"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
                   {"    "}<span style={{ color: "#60a5fa" }}>"university"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "#4ade80" }}>"Sitare University with SRMU"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
-                  {"    "}<span style={{ color: "#60a5fa" }}>"gpa"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "#c084fc" }}>7.94</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
+                  {"    "}<span style={{ color: "#60a5fa" }}>"gpa"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "var(--ac-3)" }}>7.94</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
                   {"    "}<span style={{ color: "#60a5fa" }}>"graduation"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "#4ade80" }}>"May 2027"</span>{"\n"}
                   {"  "}<span style={{ color: "var(--t5)" }}>{"}"}</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
-                  {"  "}<span style={{ color: "#60a5fa" }}>"scholarship"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "#c084fc" }}>true</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
+                  {"  "}<span style={{ color: "#60a5fa" }}>"scholarship"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "var(--ac-3)" }}>true</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
                   {"  "}<span style={{ color: "#60a5fa" }}>"specializations"</span><span style={{ color: "var(--t5)" }}>: [</span>{"\n"}
                   {"    "}<span style={{ color: "#4ade80" }}>"Autonomous AI Agents"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
                   {"    "}<span style={{ color: "#4ade80" }}>"Hybrid RAG & Vector Search"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
                   {"    "}<span style={{ color: "#4ade80" }}>"Full Stack (Next.js / Node)"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
                   {"    "}<span style={{ color: "#4ade80" }}>"AI-driven Health Tech"</span>{"\n"}
                   {"  "}<span style={{ color: "var(--t5)" }}>],</span>{"\n"}
-                  {"  "}<span style={{ color: "#60a5fa" }}>"open_to_work"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "#c084fc" }}>true</span>{"\n"}
+                  {"  "}<span style={{ color: "#60a5fa" }}>"open_to_work"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "var(--ac-3)" }}>true</span>{"\n"}
                   <span style={{ color: "var(--t5)" }}>{"}"}</span>{"\n"}
-                  <span className="inline-block w-2 h-4 animate-pulse" style={{ background: "#a78bfa", marginTop: "4px" }} />
+                  <span className="inline-block w-2 h-4 animate-pulse" style={{ background: "var(--ac-ink)", marginTop: "4px" }} />
                 </code>
               </pre>
             </TerminalPanel>

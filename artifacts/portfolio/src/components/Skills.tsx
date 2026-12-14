@@ -24,7 +24,7 @@ interface Skill {
 
 const LEVEL_COLOR: Record<Level, string> = {
   Expert: "#4ade80",
-  Advanced: "#a78bfa",
+  Advanced: "var(--ac-ink)",
   Intermediate: "#60a5fa",
 };
 
@@ -55,16 +55,16 @@ const SKILLS: Skill[] = [
   { name: "JWT / RBAC",    icon: null, abbr: "JWT", color: "#22d3ee", cat: "backend", level: "Intermediate",  context: "Role-based auth for multi-tenant RAG" },
   { name: "PostgreSQL",    icon: SiPostgresql,   color: "#60a5fa",  cat: "databases", level: "Advanced",      context: "Relational DB with complex queries" },
   { name: "Supabase",      icon: SiSupabase,     color: "#4ade80",  cat: "databases", level: "Intermediate",  context: "Postgres, RLS & storage for Goqii" },
-  { name: "Qdrant",        icon: null, abbr: "QD", color: "#a78bfa", cat: "databases", level: "Advanced",     context: "Per-tenant vector store for hybrid RAG" },
+  { name: "Qdrant",        icon: null, abbr: "QD", color: "var(--ac-ink)", cat: "databases", level: "Advanced",     context: "Per-tenant vector store for hybrid RAG" },
   { name: "MongoDB",       icon: SiMongodb,      color: "#4ade80",  cat: "databases", level: "Intermediate",  context: "Document store for Node.js applications" },
   { name: "MySQL",         icon: SiMysql,        color: "#38bdf8",  cat: "databases", level: "Intermediate",  context: "Schema design & query optimization" },
-  { name: "AI Agents",     icon: SiOpenrouter,       color: "#c084fc",  cat: "tools",     level: "Advanced",      context: "Autonomous tool-calling, memory & reflection loops" },
-  { name: "RAG Pipelines", icon: SiOpenrouter,       color: "#c084fc",  cat: "tools",     level: "Advanced",      context: "BGE-M3 hybrid retrieval, BM25 + RRF fusion, cited answers" },
+  { name: "AI Agents",     icon: SiOpenrouter,       color: "var(--ac-3)",  cat: "tools",     level: "Advanced",      context: "Autonomous tool-calling, memory & reflection loops" },
+  { name: "RAG Pipelines", icon: SiOpenrouter,       color: "var(--ac-3)",  cat: "tools",     level: "Advanced",      context: "BGE-M3 hybrid retrieval, BM25 + RRF fusion, cited answers" },
   { name: "Gemini API",    icon: SiGooglegemini, color: "#60a5fa",  cat: "tools",     level: "Advanced",      context: "SOAP note & prescription generation" },
   { name: "NLP",           icon: SiHuggingface,  color: "#f59e0b",  cat: "tools",     level: "Advanced",      context: "Embeddings, ASR, tokenization & IR" },
   { name: "Docker",        icon: SiDocker,       color: "#38bdf8",  cat: "tools",     level: "Intermediate",  context: "Compose stacks for RAG & services" },
   { name: "Git",           icon: SiGit,          color: "#f97316",  cat: "tools",     level: "Advanced",      context: "Version control & team collaboration" },
-  { name: "GitHub",        icon: SiGithub,       color: "#c4b5fd",  cat: "tools",     level: "Advanced",      context: "Open source, CI/CD & code reviews" },
+  { name: "GitHub",        icon: SiGithub,       color: "var(--ac-soft)",  cat: "tools",     level: "Advanced",      context: "Open source, CI/CD & code reviews" },
   { name: "Pandas",        icon: SiPandas,       color: "#60a5fa",  cat: "tools",     level: "Intermediate",  context: "Data wrangling & analysis pipelines" },
   { name: "NumPy",         icon: SiNumpy,        color: "#60a5fa",  cat: "tools",     level: "Intermediate",  context: "Numerical computing & matrix ops" },
 ];
@@ -97,11 +97,11 @@ function SkillPill({ skill, isGrid = false }: { skill: Skill; isGrid?: boolean }
             <div
               className="rounded-xl px-3 py-2.5 text-center"
               style={{
-                background: "rgba(10,10,20,0.92)",
+                background: "var(--surface-solid)",
                 backdropFilter: "blur(16px)",
                 WebkitBackdropFilter: "blur(16px)",
-                border: `1px solid ${skill.color}30`,
-                boxShadow: `0 12px 32px rgba(0,0,0,0.4), 0 0 0 1px ${skill.color}18`,
+                border: `1px solid color-mix(in srgb, ${skill.color} 19%, transparent)`,
+                boxShadow: `0 12px 32px rgba(0,0,0,0.4), 0 0 0 1px color-mix(in srgb, ${skill.color} 9%, transparent)`,
               }}
             >
               <div className="flex items-center justify-center gap-1.5 mb-1">
@@ -110,13 +110,13 @@ function SkillPill({ skill, isGrid = false }: { skill: Skill; isGrid?: boolean }
                   {skill.level}
                 </span>
               </div>
-              <p className="text-[10px] leading-snug" style={{ color: "rgba(255,255,255,0.55)" }}>
+              <p className="text-[10px] leading-snug" style={{ color: "rgba(var(--ink-rgb),0.55)" }}>
                 {skill.context}
               </p>
             </div>
             <div className="flex justify-center">
               <div className="w-2.5 h-2.5 rotate-45 -mt-1.5"
-                style={{ background: "rgba(10,10,20,0.92)", border: `1px solid ${skill.color}30`, clipPath: "polygon(0 100%, 100% 100%, 100% 0)" }}
+                style={{ background: "var(--surface-solid)", border: `1px solid color-mix(in srgb, ${skill.color} 19%, transparent)`, clipPath: "polygon(0 100%, 100% 100%, 100% 0)" }}
               />
             </div>
           </motion.div>
@@ -130,10 +130,10 @@ function SkillPill({ skill, isGrid = false }: { skill: Skill; isGrid?: boolean }
         className={`inline-flex items-center gap-3 cursor-default select-none rounded-2xl ${isGrid ? "px-5 py-3.5" : "px-4 py-3 mx-2"}`}
         style={{
           minWidth: isGrid ? 170 : 160,
-          background: hovered ? `${skill.color}0d` : "rgba(255,255,255,0.03)",
-          border: `1px solid ${hovered ? skill.color + "50" : "rgba(255,255,255,0.07)"}`,
+          background: hovered ? `color-mix(in srgb, ${skill.color} 5%, transparent)` : "rgba(var(--ink-rgb),0.03)",
+          border: `1px solid ${hovered ? `color-mix(in srgb, ${skill.color} 31%, transparent)` : "rgba(var(--ink-rgb),0.07)"}`,
           boxShadow: hovered
-            ? `0 0 28px ${skill.color}20, inset 0 1px 0 rgba(255,255,255,0.06)`
+            ? `0 0 28px color-mix(in srgb, ${skill.color} 13%, transparent), inset 0 1px 0 rgba(var(--ink-rgb),0.06)`
             : "none",
           transition: "background 0.2s, border-color 0.2s, box-shadow 0.2s",
         }}
@@ -147,12 +147,12 @@ function SkillPill({ skill, isGrid = false }: { skill: Skill; isGrid?: boolean }
           className="flex items-center justify-center rounded-xl shrink-0"
           style={{
             width: 38, height: 38,
-            background: hovered ? `${skill.color}1a` : `${skill.color}10`,
-            border: `1px solid ${skill.color}28`,
+            background: hovered ? `color-mix(in srgb, ${skill.color} 10%, transparent)` : `color-mix(in srgb, ${skill.color} 6%, transparent)`,
+            border: `1px solid color-mix(in srgb, ${skill.color} 16%, transparent)`,
           }}
         >
           {Icon ? (
-            <Icon aria-hidden="true" style={{ width: 20, height: 20, color: skill.color, filter: hovered ? `drop-shadow(0 0 5px ${skill.color}90)` : "none" }} />
+            <Icon aria-hidden="true" style={{ width: 20, height: 20, color: skill.color, filter: hovered ? `drop-shadow(0 0 5px color-mix(in srgb, ${skill.color} 56%, transparent))` : "none" }} />
           ) : (
             <span className="text-[11px] font-bold font-mono" style={{ color: skill.color }}>{skill.abbr}</span>
           )}
@@ -162,11 +162,11 @@ function SkillPill({ skill, isGrid = false }: { skill: Skill; isGrid?: boolean }
         <div className="min-w-0">
           <p
             className="text-sm font-semibold leading-tight truncate"
-            style={{ color: hovered ? skill.color : "rgba(255,255,255,0.85)", transition: "color 0.2s" }}
+            style={{ color: hovered ? skill.color : "rgba(var(--ink-rgb),0.85)", transition: "color 0.2s" }}
           >
             {skill.name}
           </p>
-          <p className="text-[10px] font-mono uppercase tracking-widest mt-0.5" style={{ color: "rgba(255,255,255,0.62)" }}>
+          <p className="text-[10px] font-mono uppercase tracking-widest mt-0.5" style={{ color: "rgba(var(--ink-rgb),0.62)" }}>
             {catLabel(skill.cat)}
           </p>
         </div>
@@ -249,10 +249,10 @@ export function Skills() {
                 onClick={() => setActiveTab(tab.id)}
                 className="relative px-5 py-2 rounded-xl text-sm font-medium font-mono transition-all duration-200 overflow-hidden"
                 style={{
-                  background: isActive ? "rgba(99,102,241,0.15)" : "var(--s1)",
-                  border: `1px solid ${isActive ? "rgba(99,102,241,0.45)" : "var(--b3)"}`,
-                  color: isActive ? "#a78bfa" : "var(--t3)",
-                  boxShadow: isActive ? "0 0 16px rgba(99,102,241,0.15)" : "none",
+                  background: isActive ? "rgba(var(--ac-1-rgb),0.15)" : "var(--s1)",
+                  border: `1px solid ${isActive ? "rgba(var(--ac-1-rgb),0.45)" : "var(--b3)"}`,
+                  color: isActive ? "var(--ac-ink)" : "var(--t3)",
+                  boxShadow: isActive ? "0 0 16px rgba(var(--ac-1-rgb),0.15)" : "none",
                 }}
                 data-testid={`tab-skills-${tab.id}`}
               >
@@ -260,7 +260,7 @@ export function Skills() {
                   <motion.div
                     layoutId="skill-tab-bg"
                     className="absolute inset-0 rounded-xl"
-                    style={{ background: "rgba(99,102,241,0.08)" }}
+                    style={{ background: "rgba(var(--ac-1-rgb),0.08)" }}
                     transition={{ type: "spring", stiffness: 500, damping: 35 }}
                   />
                 )}

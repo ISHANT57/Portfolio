@@ -26,7 +26,7 @@ const LANG_COLORS: Record<string, string> = {
   TypeScript: "#3b82f6",
   Java: "#f97316",
   HTML: "#ef4444",
-  CSS: "#8b5cf6",
+  CSS: "var(--ac-2)",
   Jupyter: "#f97316",
   Shell: "#4ade80",
 };
@@ -154,7 +154,7 @@ export function GitHubRepos() {
             <button
               onClick={fetchRepos}
               className="flex items-center gap-2 mx-auto px-4 py-2 rounded-xl text-sm transition-all hover:scale-105"
-              style={{ background: "rgba(99,102,241,0.12)", color: "#a78bfa", border: "1px solid rgba(99,102,241,0.2)" }}
+              style={{ background: "rgba(var(--ac-1-rgb),0.12)", color: "var(--ac-ink)", border: "1px solid rgba(var(--ac-1-rgb),0.2)" }}
             >
               <RefreshCw className="w-3.5 h-3.5" /> Retry
             </button>
@@ -197,8 +197,8 @@ export function GitHubRepos() {
                 transition={{ duration: 0.4, delay: i * 0.07 }}
                 className="glass-card rounded-2xl p-6 flex flex-col gap-4 group transition-all duration-300 hover:-translate-y-1.5"
                 onMouseEnter={e => {
-                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(99,102,241,0.3)";
-                  (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 12px 40px rgba(99,102,241,0.12), inset 0 1px 0 rgba(255,255,255,0.07)";
+                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(var(--ac-1-rgb),0.3)";
+                  (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 12px 40px rgba(var(--ac-1-rgb),0.12), inset 0 1px 0 rgba(255,255,255,0.07)";
                 }}
                 onMouseLeave={e => {
                   (e.currentTarget as HTMLAnchorElement).style.borderColor = "";
