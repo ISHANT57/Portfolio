@@ -32,6 +32,12 @@ const PARTS = [
   },
 ];
 
+// Businesses that confirmed their use of Alarsio and agreed to be named (November 2026).
+const USERS = [
+  { name: "Manchitra Architects", dailyUsers: 2 },
+  { name: "BuildBoom Constructions", dailyUsers: 10 },
+];
+
 const reveal = {
   initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
@@ -94,6 +100,24 @@ export function NowBuilding() {
             </a>
           </motion.div>
         </div>
+
+        <motion.div {...reveal} className="glass-card rounded-2xl p-6 mb-5">
+          <h3 className="font-bold" style={{ color: "var(--t1)" }}>Used on real sites since 6 November 2026</h3>
+          <p className="text-sm leading-relaxed mt-1 mb-4" style={{ color: "var(--t3)" }}>
+            Construction businesses in Lucknow use Alarsio to mark daily labour attendance, record site progress
+            and track materials received and used.
+          </p>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {USERS.map((u) => (
+              <li key={u.name} className="rounded-xl p-4" style={{ background: "var(--s2)", border: "1px solid var(--b3)" }}>
+                <p className="font-semibold" style={{ color: "var(--t1)" }}>{u.name}</p>
+                <p className="text-xs mt-1" style={{ color: "var(--t4)" }}>
+                  Lucknow · about {u.dailyUsers} people use it daily
+                </p>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {PARTS.map(({ icon: Icon, title, stack, text }) => (
