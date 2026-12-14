@@ -23,7 +23,7 @@ const projects: Project[] = [
     tech: ["Python", "RAG Pipeline", "Mistral", "Qdrant", "Flask", "NLP", "Pandas", "NumPy"],
     github: "https://github.com/ISHANT57/Gitabot_NYD_2026",
     demo: "https://gitabot-hl2n.onrender.com/",
-    accentColor: "#8b5cf6",
+    accentColor: "var(--ac-2)",
     screenshotUrl: "/screenshots/dharmabot.webp",
   },
   {
@@ -43,7 +43,7 @@ const projects: Project[] = [
     tech: ["React", "Node.js", "RAG Pipeline", "LLM", "Tailwind CSS", "NLP"],
     github: "https://github.com/ISHANT57/CampusBrain",
     demo: "https://campus-brain-inky.vercel.app/sitare",
-    accentColor: "#6366f1",
+    accentColor: "var(--ac-1)",
     screenshotUrl: "/screenshots/campus-brain.webp",
   },
   {
@@ -73,7 +73,7 @@ const projects: Project[] = [
     tech: ["React", "Node.js", "PostgreSQL", "Dashboard", "Healthcare", "Multi-tenant"],
     github: "https://github.com/ISHANT57/CareNexus",
     demo: "https://carenexusweb-q5ijcqplh-ishant57s-projects.vercel.app/",
-    accentColor: "#8b5cf6",
+    accentColor: "var(--ac-2)",
     screenshotUrl: "/screenshots/carenexus.webp",
   },
   {
@@ -133,7 +133,7 @@ const projects: Project[] = [
     tech: ["Python", "JavaScript", "Git", "Docker", "PostgreSQL"],
     github: null,
     demo: null,
-    accentColor: "#6366f1",
+    accentColor: "var(--ac-1)",
     screenshotUrl: "/screenshots/cps-mock-exam.webp",
   },
 ];
@@ -162,25 +162,25 @@ function ProjectThumbnail({ project }: { project: Project }) {
   return (
     <div
       className="w-full h-full flex flex-col items-center justify-center gap-4 relative overflow-hidden"
-      style={{ background: `linear-gradient(145deg, ${project.accentColor}14 0%, #07071200 80%)` }}
+      style={{ background: `linear-gradient(145deg, color-mix(in srgb, ${project.accentColor} 8%, transparent) 0%, #07071200 80%)` }}
     >
       {/* Grid lines */}
       <div className="absolute inset-0"
         style={{
-          backgroundImage: `linear-gradient(${project.accentColor}08 1px, transparent 1px), linear-gradient(90deg, ${project.accentColor}08 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(color-mix(in srgb, ${project.accentColor} 3%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, ${project.accentColor} 3%, transparent) 1px, transparent 1px)`,
           backgroundSize: "28px 28px",
         }}
       />
       {/* Big number */}
       <span
         className="font-mono font-black select-none"
-        style={{ fontSize: "6rem", lineHeight: 1, color: `${project.accentColor}18` }}
+        style={{ fontSize: "6rem", lineHeight: 1, color: `color-mix(in srgb, ${project.accentColor} 9%, transparent)` }}
       >
         {project.id}
       </span>
       <span
         className="font-mono text-xs tracking-[0.2em] uppercase"
-        style={{ color: `${project.accentColor}55` }}
+        style={{ color: `color-mix(in srgb, ${project.accentColor} 33%, transparent)` }}
       >
         No Live Preview
       </span>
@@ -201,16 +201,16 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
       className="group flex flex-col rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer"
       onClick={onOpen}
       style={{
-        background: "rgba(12, 12, 22, 0.85)",
-        border: "1px solid rgba(255,255,255,0.065)",
+        background: "var(--surface-solid)",
+        border: "1px solid rgba(var(--ink-rgb),0.065)",
       }}
       onMouseEnter={e => {
-        (e.currentTarget as HTMLDivElement).style.borderColor = `${project.accentColor}40`;
-        (e.currentTarget as HTMLDivElement).style.boxShadow = `0 24px 60px ${project.accentColor}18, 0 4px 20px rgba(0,0,0,0.5)`;
+        (e.currentTarget as HTMLDivElement).style.borderColor = `color-mix(in srgb, ${project.accentColor} 25%, transparent)`;
+        (e.currentTarget as HTMLDivElement).style.boxShadow = `0 24px 60px color-mix(in srgb, ${project.accentColor} 9%, transparent), 0 4px 20px rgba(0,0,0,0.5)`;
         (e.currentTarget as HTMLDivElement).style.transform = "translateY(-5px)";
       }}
       onMouseLeave={e => {
-        (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(255,255,255,0.065)";
+        (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(var(--ink-rgb),0.065)";
         (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
         (e.currentTarget as HTMLDivElement).style.transform = "";
       }}
@@ -228,7 +228,7 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
         <ProjectThumbnail project={project} />
         {/* Bottom gradient overlay */}
         <div className="absolute bottom-0 left-0 right-0 h-16 pointer-events-none"
-          style={{ background: "linear-gradient(to top, rgba(12,12,22,0.9), transparent)" }} />
+          style={{ background: "linear-gradient(to top, var(--surface-solid), transparent)" }} />
       </div>
 
       {/* Content */}
@@ -236,7 +236,7 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
         {/* Title */}
         <h3
           className="text-base font-bold leading-snug transition-colors duration-200"
-          style={{ color: "rgba(255,255,255,0.92)" }}
+          style={{ color: "rgba(var(--ink-rgb),0.92)" }}
         >
           <button type="button" aria-haspopup="dialog" className="text-left hover:underline underline-offset-4">
             {project.title}
@@ -245,7 +245,7 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
 
         {/* Description */}
         <div className="flex-1">
-          <p className="text-sm leading-relaxed line-clamp-4" style={{ color: "rgba(255,255,255,0.62)" }}>
+          <p className="text-sm leading-relaxed line-clamp-4" style={{ color: "rgba(var(--ink-rgb),0.62)" }}>
             {project.description}
           </p>
         </div>
@@ -257,8 +257,8 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
               key={tech}
               className="text-[11px] font-mono px-2.5 py-1 rounded-lg"
               style={i === 0
-                ? { background: `${project.accentColor}22`, color: `color-mix(in srgb, ${project.accentColor} 60%, white)`, border: `1px solid ${project.accentColor}40` }
-                : { background: "rgba(255,255,255,0.05)", color: "rgba(255,255,255,0.7)", border: "1px solid rgba(255,255,255,0.08)" }
+                ? { background: `color-mix(in srgb, ${project.accentColor} 13%, transparent)`, color: `color-mix(in srgb, ${project.accentColor} 60%, var(--tag-mix))`, border: `1px solid color-mix(in srgb, ${project.accentColor} 25%, transparent)` }
+                : { background: "rgba(var(--ink-rgb),0.05)", color: "rgba(var(--ink-rgb),0.7)", border: "1px solid rgba(var(--ink-rgb),0.08)" }
               }
             >
               {tech}
@@ -267,7 +267,7 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
           {extraCount > 0 && (
             <span
               className="text-[11px] font-mono px-2.5 py-1 rounded-lg"
-              style={{ background: `${project.accentColor}12`, color: `color-mix(in srgb, ${project.accentColor} 60%, white)`, border: `1px solid ${project.accentColor}20` }}
+              style={{ background: `color-mix(in srgb, ${project.accentColor} 7%, transparent)`, color: `color-mix(in srgb, ${project.accentColor} 60%, var(--tag-mix))`, border: `1px solid color-mix(in srgb, ${project.accentColor} 13%, transparent)` }}
             >
               +{extraCount}
             </span>
@@ -284,9 +284,9 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
               aria-label={`Live demo of ${project.title} (opens in a new tab)`}
               className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 hover:scale-[1.02] hover:-translate-y-0.5"
               style={{
-                background: "rgba(255,255,255,0.06)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                color: "rgba(255,255,255,0.85)",
+                background: "rgba(var(--ink-rgb),0.06)",
+                border: "1px solid rgba(var(--ink-rgb),0.1)",
+                color: "rgba(var(--ink-rgb),0.85)",
               }}
               data-testid={`link-project-demo-${project.id}`}
             >
@@ -297,9 +297,9 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
             <div
               className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold"
               style={{
-                background: "rgba(255,255,255,0.02)",
-                border: "1px solid rgba(255,255,255,0.05)",
-                color: "rgba(255,255,255,0.5)",
+                background: "rgba(var(--ink-rgb),0.02)",
+                border: "1px solid rgba(var(--ink-rgb),0.05)",
+                color: "rgba(var(--ink-rgb),0.5)",
               }}
             >
               <Globe className="w-3.5 h-3.5" aria-hidden="true" />
@@ -314,9 +314,9 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
               aria-label={`Source code of ${project.title} (opens in a new tab)`}
               className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 hover:scale-[1.02] hover:-translate-y-0.5"
               style={{
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.08)",
-                color: "rgba(255,255,255,0.75)",
+                background: "rgba(var(--ink-rgb),0.04)",
+                border: "1px solid rgba(var(--ink-rgb),0.08)",
+                color: "rgba(var(--ink-rgb),0.75)",
               }}
               data-testid={`link-project-github-${project.id}`}
             >
@@ -327,9 +327,9 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
             <div
               className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold"
               style={{
-                background: "rgba(255,255,255,0.02)",
-                border: "1px solid rgba(255,255,255,0.05)",
-                color: "rgba(255,255,255,0.5)",
+                background: "rgba(var(--ink-rgb),0.02)",
+                border: "1px solid rgba(var(--ink-rgb),0.05)",
+                color: "rgba(var(--ink-rgb),0.5)",
               }}
             >
               <Code2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -372,7 +372,7 @@ export function Projects() {
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.1 }}
           className="text-center mb-16 text-sm max-w-lg mx-auto leading-relaxed"
-          style={{ color: "rgba(255,255,255,0.62)" }}
+          style={{ color: "rgba(var(--ink-rgb),0.62)" }}
         >
           A selection of high-impact digital solutions, built with focus on scalability,
           performance, and exceptional user experience.

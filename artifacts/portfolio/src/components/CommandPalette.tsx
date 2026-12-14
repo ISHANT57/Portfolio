@@ -150,7 +150,7 @@ export function CommandPalette() {
             style={{
               background: "var(--menu-bg)",
               border: "1px solid var(--b2)",
-              boxShadow: "0 32px 80px rgba(0,0,0,0.7), 0 0 60px rgba(99,102,241,0.1), inset 0 1px 0 rgba(255,255,255,0.06)"
+              boxShadow: "0 32px 80px rgba(0,0,0,0.7), 0 0 60px rgba(var(--ac-1-rgb),0.1), inset 0 1px 0 rgba(255,255,255,0.06)"
             }}
             onKeyDown={onKeyDown}
           >
@@ -196,13 +196,13 @@ export function CommandPalette() {
                           onClick={cmd.action}
                           onMouseEnter={() => setSelected(idx)}
                           className="w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors"
-                          style={{ background: isActive ? "rgba(99,102,241,0.1)" : "transparent" }}
+                          style={{ background: isActive ? "rgba(var(--ac-1-rgb),0.1)" : "transparent" }}
                         >
                           <div
                             className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
                             style={{
-                              background: isActive ? "rgba(99,102,241,0.22)" : "var(--s2)",
-                              color: isActive ? "#a78bfa" : "var(--t4)"
+                              background: isActive ? "rgba(var(--ac-1-rgb),0.22)" : "var(--s2)",
+                              color: isActive ? "var(--ac-ink)" : "var(--t4)"
                             }}
                           >
                             <Icon aria-hidden="true" className="w-3.5 h-3.5" />

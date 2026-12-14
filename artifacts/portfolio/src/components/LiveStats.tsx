@@ -52,7 +52,7 @@ function Badge({ label, color }: { label: string; color: string }) {
   return (
     <span
       className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono tracking-widest"
-      style={{ color, background: `${color}14`, border: `1px solid ${color}30` }}
+      style={{ color, background: `color-mix(in srgb, ${color} 8%, transparent)`, border: `1px solid color-mix(in srgb, ${color} 19%, transparent)` }}
     >
       <span className="w-1.5 h-1.5 rounded-full" style={{ background: color }} />
       {label}
@@ -109,7 +109,7 @@ function ProfileCard({
       <div className="flex items-center gap-3">
         <div
           className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-          style={{ background: `${color}14`, border: `1px solid ${color}28`, color }}
+          style={{ background: `color-mix(in srgb, ${color} 8%, transparent)`, border: `1px solid color-mix(in srgb, ${color} 16%, transparent)`, color }}
         >
           <Icon aria-hidden="true" className="w-5 h-5" />
         </div>
@@ -128,7 +128,7 @@ function Headline({ value, label, color, side }: { value?: number; label: string
     <div className="flex items-center gap-4">
       <div
         className="w-24 h-24 rounded-full shrink-0 flex flex-col items-center justify-center"
-        style={{ border: `4px solid ${color}55` }}
+        style={{ border: `4px solid color-mix(in srgb, ${color} 33%, transparent)` }}
       >
         <span className="text-2xl font-extrabold" style={{ color: "var(--t1)" }}>{value ?? "—"}</span>
         <span className="text-[9px] font-mono tracking-widest uppercase" style={{ color: "var(--t4)" }}>{label}</span>
@@ -294,7 +294,7 @@ export function LiveStats() {
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <p className="text-xs font-mono tracking-widest mb-3" style={{ color: "#8b5cf6" }}>// LIVE STATS</p>
+            <p className="text-xs font-mono tracking-widest mb-3" style={{ color: "var(--ac-2)" }}>// LIVE STATS</p>
             <h2 className="text-3xl md:text-5xl font-extrabold">
               Where I code, <span className="text-gradient">updated live.</span>
             </h2>
@@ -311,7 +311,7 @@ export function LiveStats() {
                   <p className="text-[10px] font-mono tracking-widest" style={{ color: "var(--t4)" }}>SOURCES LIVE</p>
                   <p className="font-bold" style={{ color: "var(--t1)" }}>{live}/{sources.length} updated</p>
                 </div>
-                <Activity aria-hidden="true" className="w-5 h-5" style={{ color: "#a78bfa" }} />
+                <Activity aria-hidden="true" className="w-5 h-5" style={{ color: "var(--ac-ink)" }} />
               </div>
               <p className="text-[11px] mt-2" style={{ color: "var(--t4)" }}>
                 {lastChecked
@@ -323,7 +323,7 @@ export function LiveStats() {
               onClick={() => sources.forEach((s) => s.refetch())}
               disabled={refreshing}
               className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all hover:-translate-y-0.5 disabled:opacity-60"
-              style={{ background: "rgba(99,102,241,0.14)", border: "1px solid rgba(99,102,241,0.3)", color: "#8b5cf6" }}
+              style={{ background: "rgba(var(--ac-1-rgb),0.14)", border: "1px solid rgba(var(--ac-1-rgb),0.3)", color: "var(--ac-2)" }}
               data-testid="button-refresh-stats"
             >
               <RefreshCw aria-hidden="true" className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`} />
@@ -338,13 +338,13 @@ export function LiveStats() {
             handle={PROFILES.github}
             href={`https://github.com/${PROFILES.github}`}
             icon={SiGithub}
-            color="#a78bfa"
+            color="var(--ac-ink)"
             status={statusOf(github)}
           >
             <Headline
               value={github.data?.repos}
               label="repos"
-              color="#8b5cf6"
+              color="var(--ac-2)"
               side={[
                 ["Stars", github.data?.stars ?? "—"],
                 ["Followers", github.data?.followers ?? "—"],

@@ -47,7 +47,7 @@ export function FeaturedProject() {
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(99,102,241,0.07) 0%, transparent 70%)"
+          background: "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(var(--ac-1-rgb),0.07) 0%, transparent 70%)"
         }}
       />
       <div className="orb w-[500px] h-[500px] bg-violet-600/10 top-1/2 -translate-y-1/2 -left-48 animate-float" />
@@ -133,8 +133,8 @@ export function FeaturedProject() {
                     className="flex items-start gap-3"
                   >
                     <div className="w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5"
-                      style={{ background: "rgba(99,102,241,0.15)", border: "1px solid rgba(99,102,241,0.25)" }}>
-                      <ArrowRight className="w-3 h-3" style={{ color: "#a78bfa" }} />
+                      style={{ background: "rgba(var(--ac-1-rgb),0.15)", border: "1px solid rgba(var(--ac-1-rgb),0.25)" }}>
+                      <ArrowRight className="w-3 h-3" style={{ color: "var(--ac-ink)" }} />
                     </div>
                     <p className="text-sm text-foreground/70 leading-relaxed">{h}</p>
                   </motion.div>
@@ -153,8 +153,8 @@ export function FeaturedProject() {
                       key={tech.name}
                       className="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-mono transition-all hover:-translate-y-0.5"
                       style={{
-                        background: `${tech.color}10`,
-                        border: `1px solid ${tech.color}25`,
+                        background: `color-mix(in srgb, ${tech.color} 6%, transparent)`,
+                        border: `1px solid color-mix(in srgb, ${tech.color} 15%, transparent)`,
                         color: tech.color
                       }}
                     >
@@ -184,9 +184,9 @@ export function FeaturedProject() {
                 onClick={(e) => { e.preventDefault(); goExternal("https://github.com/alarsio-labs/alarsio-web"); }}
                 className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:-translate-y-0.5 hover:scale-[1.02]"
                 style={{
-                  background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                  background: "linear-gradient(135deg, var(--ac-1), var(--ac-2))",
                   color: "white",
-                  boxShadow: "0 0 20px rgba(99,102,241,0.3)"
+                  boxShadow: "0 0 20px rgba(var(--ac-1-rgb),0.3)"
                 }}
                 data-testid="link-featured-github"
               >

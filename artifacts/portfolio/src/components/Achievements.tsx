@@ -35,16 +35,16 @@ export function Achievements() {
             <div>
               <h3 className="flex items-center gap-2.5 text-base font-semibold mb-8 text-foreground/80">
                 <div className="w-8 h-8 rounded-xl flex items-center justify-center"
-                  style={{ background: "rgba(99,102,241,0.15)", border: "1px solid rgba(99,102,241,0.25)" }}>
-                  <GraduationCap className="w-4 h-4" style={{ color: "#818cf8" }} />
+                  style={{ background: "rgba(var(--ac-1-rgb),0.15)", border: "1px solid rgba(var(--ac-1-rgb),0.25)" }}>
+                  <GraduationCap className="w-4 h-4" style={{ color: "var(--ac-ink)" }} />
                 </div>
                 Education
               </h3>
 
-              <div className="relative pl-6 border-l" style={{ borderColor: "rgba(99,102,241,0.15)" }}>
+              <div className="relative pl-6 border-l" style={{ borderColor: "rgba(var(--ac-1-rgb),0.15)" }}>
                 {/* Timeline dot */}
                 <div className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full"
-                  style={{ background: "linear-gradient(135deg, #6366f1, #8b5cf6)", boxShadow: "0 0 12px rgba(99,102,241,0.5)" }} />
+                  style={{ background: "linear-gradient(135deg, var(--ac-1), var(--ac-2))", boxShadow: "0 0 12px rgba(var(--ac-1-rgb),0.5)" }} />
 
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
@@ -54,14 +54,14 @@ export function Achievements() {
                   className="glass-card rounded-2xl p-6 relative overflow-hidden group hover:border-indigo-500/30 transition-all duration-300"
                 >
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
-                    style={{ background: "radial-gradient(ellipse at 80% 20%, rgba(99,102,241,0.06) 0%, transparent 60%)" }} />
+                    style={{ background: "radial-gradient(ellipse at 80% 20%, rgba(var(--ac-1-rgb),0.06) 0%, transparent 60%)" }} />
 
-                  <span className="text-xs font-mono mb-3 block" style={{ color: "#818cf8" }}>Aug 2023 – May 2027</span>
+                  <span className="text-xs font-mono mb-3 block" style={{ color: "var(--ac-ink)" }}>Aug 2023 – May 2027</span>
                   <h4 className="font-bold text-lg text-foreground mb-1">B.Tech Computer Science</h4>
                   <p className="text-sm text-foreground/55 mb-4">Sitare University with SRMU, Lucknow, India</p>
                   <div className="flex items-center gap-3">
                     <span className="text-sm font-mono px-3 py-1.5 rounded-lg font-semibold"
-                      style={{ background: "rgba(99,102,241,0.12)", color: "#a78bfa", border: "1px solid rgba(99,102,241,0.2)" }}>
+                      style={{ background: "rgba(var(--ac-1-rgb),0.12)", color: "var(--ac-ink)", border: "1px solid rgba(var(--ac-1-rgb),0.2)" }}>
                       GPA: 7.94
                     </span>
                     <span className="text-xs text-foreground/60 font-mono">/ 10.0</span>

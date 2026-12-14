@@ -16,7 +16,7 @@ export interface DialogProject {
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h4 className="text-xs font-mono tracking-widest uppercase mb-2" style={{ color: "#8b5cf6" }}>{title}</h4>
+      <h4 className="text-xs font-mono tracking-widest uppercase mb-2" style={{ color: "var(--ac-2)" }}>{title}</h4>
       {children}
     </section>
   );
@@ -39,7 +39,7 @@ export function ProjectDialog({ project, onClose }: { project: DialogProject | n
               <header>
                 <span
                   className="inline-block text-[11px] font-mono px-2.5 py-1 rounded-full mb-3"
-                  style={{ color: "#8b5cf6", background: "rgba(139,92,246,0.12)", border: "1px solid rgba(139,92,246,0.3)" }}
+                  style={{ color: "var(--ac-2)", background: "rgba(var(--ac-2-rgb),0.12)", border: "1px solid rgba(var(--ac-2-rgb),0.3)" }}
                 >
                   {info.category}
                 </span>
@@ -109,7 +109,7 @@ export function ProjectDialog({ project, onClose }: { project: DialogProject | n
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white"
-                      style={{ background: "linear-gradient(135deg, #6366f1, #8b5cf6)" }}
+                      style={{ background: "linear-gradient(135deg, var(--ac-1), var(--ac-2))" }}
                     >
                       <ExternalLink aria-hidden="true" className="w-4 h-4" /> Live demo
                     </a>

@@ -8,7 +8,7 @@ const BOOT_LINES = [
   { text: "> Mounting AI modules", color: "rgba(255,255,255,0.62)" },
   { text: "✓ AI modules loaded", color: "#4ade80" },
   { text: "> Connecting project database", color: "rgba(255,255,255,0.62)" },
-  { text: "✓ Welcome — Ishant.dev is ready!", color: "#a78bfa" },
+  { text: "✓ Welcome — Ishant.dev is ready!", color: "var(--ac-ink)" },
 ];
 
 const DELAY_MS = 230;
@@ -55,8 +55,8 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
               <div
                 className="w-9 h-9 rounded-xl flex items-center justify-center font-mono font-black text-white text-sm"
                 style={{
-                  background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
-                  boxShadow: "0 0 24px rgba(139,92,246,0.45)"
+                  background: "linear-gradient(135deg, var(--ac-1), var(--ac-2))",
+                  boxShadow: "0 0 24px rgba(var(--ac-2-rgb),0.45)"
                 }}
               >
                 IB
@@ -84,7 +84,7 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
               {shown.length < BOOT_LINES.length && (
                 <span
                   className="inline-block w-[7px] h-[14px] animate-pulse"
-                  style={{ background: "#a78bfa", borderRadius: "2px" }}
+                  style={{ background: "var(--ac-ink)", borderRadius: "2px" }}
                 />
               )}
             </div>
@@ -95,7 +95,7 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
             >
               <motion.div
                 className="h-full rounded-full"
-                style={{ background: "linear-gradient(90deg, #6366f1, #8b5cf6, #a78bfa)" }}
+                style={{ background: "linear-gradient(90deg, var(--ac-1), var(--ac-2), var(--ac-ink))" }}
                 animate={{ width: `${(shown.length / BOOT_LINES.length) * 100}%` }}
                 transition={{ duration: 0.28 }}
               />

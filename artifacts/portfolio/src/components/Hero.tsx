@@ -66,7 +66,7 @@ export function Hero() {
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.18) 0%, rgba(139,92,246,0.08) 40%, transparent 70%)"
+          background: "radial-gradient(ellipse at 50% 0%, rgba(var(--ac-1-rgb),0.18) 0%, rgba(var(--ac-2-rgb),0.08) 40%, transparent 70%)"
         }}
       />
 
@@ -116,7 +116,7 @@ export function Hero() {
                 size="lg"
                 className="relative overflow-hidden font-semibold px-6 gap-2 glow-primary glow-primary-hover transition-all duration-300"
                 style={{
-                  background: "linear-gradient(135deg, #6366f1, #8b5cf6, #7c3aed)",
+                  background: "linear-gradient(135deg, var(--ac-1), var(--ac-2), var(--ac-4))",
                   color: "white",
                   border: "none"
                 }}
@@ -225,14 +225,14 @@ export function Hero() {
               {/* Ambient glow behind portrait */}
               <div
                 className="absolute inset-0 blur-3xl pointer-events-none -z-10 scale-125 rounded-full"
-                style={{ background: "radial-gradient(circle at 50% 50%, rgba(99,102,241,0.4) 0%, rgba(139,92,246,0.22) 45%, transparent 72%)" }}
+                style={{ background: "radial-gradient(circle at 50% 50%, rgba(var(--ac-1-rgb),0.4) 0%, rgba(var(--ac-2-rgb),0.22) 45%, transparent 72%)" }}
               />
               {/* Gradient ring */}
               <div
                 className="w-full h-full rounded-full p-[4px]"
                 style={{
-                  background: "linear-gradient(135deg, #6366f1, #8b5cf6, #a855f7)",
-                  boxShadow: "0 20px 45px rgba(0,0,0,0.4), 0 0 40px rgba(99,102,241,0.3)",
+                  background: "linear-gradient(135deg, var(--ac-1), var(--ac-2), var(--ac-3))",
+                  boxShadow: "0 20px 45px rgba(0,0,0,0.4), 0 0 40px rgba(var(--ac-1-rgb),0.3)",
                 }}
               >
                 <img

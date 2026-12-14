@@ -77,12 +77,12 @@ export function Navbar() {
         >
           <Avatar
             className="w-10 h-10 transition-all duration-300 group-hover:scale-105"
-            style={{ boxShadow: "0 0 0 2px rgba(99,102,241,0.5), 0 0 20px rgba(99,102,241,0.4)" }}
+            style={{ boxShadow: "0 0 0 2px rgba(var(--ac-1-rgb),0.5), 0 0 20px rgba(var(--ac-1-rgb),0.4)" }}
           >
             <AvatarImage src="/profile.jpeg" alt="Ishant Bhoyar" className="object-cover object-[center_15%]" />
             <AvatarFallback
               className="text-white font-bold text-lg"
-              style={{ background: "linear-gradient(135deg, #6366f1, #8b5cf6)" }}
+              style={{ background: "linear-gradient(135deg, var(--ac-1), var(--ac-2))" }}
             >
               IB
             </AvatarFallback>
@@ -97,7 +97,7 @@ export function Navbar() {
               onClick={() => scrollTo(link.id)}
               className="relative px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-lg"
               style={{
-                color: activeSection === link.id ? "rgba(167,139,250,1)" : "var(--t4)",
+                color: activeSection === link.id ? "rgba(var(--ac-ink-rgb),1)" : "var(--t4)",
               }}
               data-testid={`link-nav-${link.name.toLowerCase()}`}
             >
@@ -105,7 +105,7 @@ export function Navbar() {
                 <motion.span
                   layoutId="nav-pill"
                   className="absolute inset-0 rounded-lg"
-                  style={{ background: "rgba(99,102,241,0.12)" }}
+                  style={{ background: "rgba(var(--ac-1-rgb),0.12)" }}
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
                 />
               )}
@@ -141,10 +141,10 @@ export function Navbar() {
           <Button
             className="font-semibold px-5 transition-all duration-300"
             style={{
-              background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+              background: "linear-gradient(135deg, var(--ac-1), var(--ac-2))",
               color: "white",
               border: "none",
-              boxShadow: "0 0 20px rgba(99,102,241,0.35), 0 4px 12px rgba(0,0,0,0.2)"
+              boxShadow: "0 0 20px rgba(var(--ac-1-rgb),0.35), 0 4px 12px rgba(0,0,0,0.2)"
             }}
             data-testid="button-hire-me"
             onClick={() => scrollTo("contact")}
@@ -198,8 +198,8 @@ export function Navbar() {
                   onClick={() => scrollTo(link.id)}
                   className="text-sm font-medium py-3 px-4 rounded-lg text-left transition-colors"
                   style={{
-                    color: activeSection === link.id ? "rgba(167,139,250,1)" : "var(--t3)",
-                    background: activeSection === link.id ? "rgba(99,102,241,0.1)" : "transparent"
+                    color: activeSection === link.id ? "rgba(var(--ac-ink-rgb),1)" : "var(--t3)",
+                    background: activeSection === link.id ? "rgba(var(--ac-1-rgb),0.1)" : "transparent"
                   }}
                   data-testid={`link-mobile-nav-${link.name.toLowerCase()}`}
                 >
@@ -208,7 +208,7 @@ export function Navbar() {
               ))}
               <Button
                 className="mt-3 w-full font-semibold"
-                style={{ background: "linear-gradient(135deg, #6366f1, #8b5cf6)", color: "white", border: "none" }}
+                style={{ background: "linear-gradient(135deg, var(--ac-1), var(--ac-2))", color: "white", border: "none" }}
                 onClick={() => scrollTo("contact")}
                 data-testid="button-mobile-hire-me"
               >
