@@ -11,5 +11,8 @@ services:
         value: production
     routes:
       - type: rewrite
+        source: /gfg-api
+        destination: https://authapi.geeksforgeeks.org/api-get/user-profile-info/
+      - type: rewrite
         source: /*
         destination: /index.html

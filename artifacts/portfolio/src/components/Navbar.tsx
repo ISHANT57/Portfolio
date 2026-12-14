@@ -18,7 +18,7 @@ export function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 30);
-      const sections = ["home", "about", "experience", "skills", "projects", "achievements", "contact"];
+      const sections = ["home", "about", "experience", "skills", "projects", "stats", "achievements", "contact"];
       for (const id of [...sections].reverse()) {
         const el = document.getElementById(id);
         if (el && window.scrollY >= el.offsetTop - 120) {
@@ -49,6 +49,7 @@ export function Navbar() {
     { name: "EXPERIENCE", id: "experience" },
     { name: "SKILLS", id: "skills" },
     { name: "PROJECTS", id: "projects" },
+    { name: "LIVE STATS", id: "stats" },
     { name: "CONTACT", id: "contact" },
   ];
 
@@ -89,7 +90,7 @@ export function Navbar() {
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => (
             <button
               key={link.name}
@@ -114,7 +115,7 @@ export function Navbar() {
         </nav>
 
         {/* Right Actions */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           {/* Command palette hint */}
           <button
             onClick={() => {
@@ -153,7 +154,7 @@ export function Navbar() {
         </div>
 
         {/* Mobile Toggle */}
-        <div className="md:hidden flex items-center gap-2">
+        <div className="lg:hidden flex items-center gap-2">
           <button
             onClick={toggleTheme}
             className="w-9 h-9 rounded-lg flex items-center justify-center"
@@ -183,7 +184,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden absolute top-full left-0 right-0 border-b py-4 px-4"
+            className="lg:hidden absolute top-full left-0 right-0 border-b py-4 px-4"
             style={{
               background: "var(--menu-bg)",
               backdropFilter: "blur(24px)",

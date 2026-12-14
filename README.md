@@ -16,7 +16,7 @@ Personal portfolio of a full-stack developer and AI engineer: projects, experien
 
 - **Hero, About, Experience, Skills and Achievements** — who I am, where I have worked and the tools I use.
 - **A featured project and 12 project cards** — each with a screenshot, tech tags, and links to the live demo or source where they are public. Projects without a public repository or hosted demo say so on the card.
-- **LeetCode stats** — fetched in the browser from a public LeetCode stats API.
+- **Live stats** — GitHub, LeetCode and the contribution calendar, fetched in the browser from public APIs every five minutes, with the last good values kept when a source is down. Handles live in `artifacts/portfolio/src/lib/liveStats.ts`; the GeeksforGeeks card is read through the `/gfg-api` rewrite.
 - **Command palette** — press `Ctrl/⌘ + K` to jump to a section, copy the email address or switch theme.
 - **Contact form** — posts to the small Express API in `artifacts/api-server` (see [Contact form](#contact-form)).
 - **Dark and light themes** with a responsive layout.

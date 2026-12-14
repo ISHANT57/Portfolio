@@ -3,6 +3,12 @@ command = "pnpm install && pnpm --filter @workspace/portfolio run build"
 publish = "artifacts/portfolio/dist/public"
 
 [[redirects]]
+from = "/gfg-api"
+to = "https://authapi.geeksforgeeks.org/api-get/user-profile-info/"
+status = 200
+force = true
+
+[[redirects]]
 from = "/*"
 to = "/index.html"
 status = 200
