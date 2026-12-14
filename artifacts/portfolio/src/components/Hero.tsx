@@ -89,7 +89,7 @@ export function Hero() {
               style={{
                 background: "rgba(34, 197, 94, 0.08)",
                 borderColor: "rgba(34, 197, 94, 0.25)",
-                color: "#4ade80"
+                color: "color-mix(in srgb, #4ade80, black var(--shade))"
               }}
             >
               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse shadow-[0_0_8px_rgba(74,222,128,0.8)]" />

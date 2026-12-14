@@ -112,7 +112,7 @@ export function Achievements() {
                 <h3 className="flex items-center gap-2.5 text-base font-semibold mb-5 text-foreground/80">
                   <div className="w-8 h-8 rounded-xl flex items-center justify-center"
                     style={{ background: "rgba(59,130,246,0.12)", border: "1px solid rgba(59,130,246,0.22)" }}>
-                    <BookOpen className="w-4 h-4" style={{ color: "#60a5fa" }} />
+                    <BookOpen className="w-4 h-4" style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }} />
                   </div>
                   Relevant Coursework
                 </h3>

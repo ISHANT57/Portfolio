@@ -33,7 +33,7 @@ const LANGUAGE_COLORS: Record<string, string> = {
   "Jupyter Notebook": "#DA5B0B",
 };
 
-const CONTRIBUTION_LEVELS = ["var(--b4)", "#0e4429", "#006d32", "#26a641", "#39d353"];
+const CONTRIBUTION_LEVELS = ["var(--b4)", "var(--gh-1)", "var(--gh-2)", "var(--gh-3)", "var(--gh-4)"];
 
 interface SourceState {
   data: unknown;
@@ -44,8 +44,8 @@ interface SourceState {
 }
 
 function statusOf(q: SourceState) {
-  if (q.data !== undefined) return q.isError ? { label: "CACHED", color: "#eab308" } : { label: "LIVE", color: "#10b981" };
-  return q.isError ? { label: "OFFLINE", color: "#f87171" } : { label: "LOADING", color: "#94a3b8" };
+  if (q.data !== undefined) return q.isError ? { label: "CACHED", color: "color-mix(in srgb, #eab308, black var(--shade))" } : { label: "LIVE", color: "color-mix(in srgb, #10b981, black var(--shade))" };
+  return q.isError ? { label: "OFFLINE", color: "color-mix(in srgb, #f87171, black var(--shade))" } : { label: "LOADING", color: "color-mix(in srgb, #94a3b8, black var(--shade))" };
 }
 
 function Badge({ label, color }: { label: string; color: string }) {
@@ -247,10 +247,10 @@ function Contributions({ data, failed }: { data?: ContributionData; failed: bool
 function ServiceRow({ name, url, note }: (typeof DEPLOYED)[number]) {
   const q = usePing(url);
   const state = q.isError
-    ? { text: "No response", color: "#f87171" }
+    ? { text: "No response", color: "color-mix(in srgb, #f87171, black var(--shade))" }
     : q.data !== undefined
-      ? { text: `Responding · ${q.data} ms`, color: "#10b981" }
-      : { text: "Checking…", color: "#94a3b8" };
+      ? { text: `Responding · ${q.data} ms`, color: "color-mix(in srgb, #10b981, black var(--shade))" }
+      : { text: "Checking…", color: "color-mix(in srgb, #94a3b8, black var(--shade))" };
 
   return (
     <a
@@ -399,22 +399,22 @@ export function LiveStats() {
             handle={PROFILES.leetcode}
             href={`https://leetcode.com/u/${PROFILES.leetcode}/`}
             icon={SiLeetcode}
-            color="#f97316"
+            color="color-mix(in srgb, #f97316, black var(--shade))"
             status={statusOf(leetcode)}
           >
             <Headline
               value={lc?.solved}
               label="solved"
-              color="#f97316"
+              color="color-mix(in srgb, #f97316, black var(--shade))"
               side={[
                 ["Rank", lc?.ranking ? `#${lc.ranking.toLocaleString()}` : "—"],
                 ["Acceptance", lc?.acceptance ? `${lc.acceptance.toFixed(1)}%` : "—"],
               ]}
             />
             <div className="space-y-3">
-              <Bar label="Easy" solved={lc?.easy.solved} total={lc?.easy.total} color="#4ade80" />
-              <Bar label="Medium" solved={lc?.medium.solved} total={lc?.medium.total} color="#eab308" />
-              <Bar label="Hard" solved={lc?.hard.solved} total={lc?.hard.total} color="#f87171" />
+              <Bar label="Easy" solved={lc?.easy.solved} total={lc?.easy.total} color="color-mix(in srgb, #4ade80, black var(--shade))" />
+              <Bar label="Medium" solved={lc?.medium.solved} total={lc?.medium.total} color="color-mix(in srgb, #eab308, black var(--shade))" />
+              <Bar label="Hard" solved={lc?.hard.solved} total={lc?.hard.total} color="color-mix(in srgb, #f87171, black var(--shade))" />
             </div>
             {lc && <SolveSignal calendar={lc.calendar} />}
           </ProfileCard>
@@ -425,13 +425,13 @@ export function LiveStats() {
               handle={PROFILES.gfg}
               href={`https://www.geeksforgeeks.org/profile/${PROFILES.gfg}`}
               icon={SiGeeksforgeeks}
-              color="#22c55e"
+              color="color-mix(in srgb, #22c55e, black var(--shade))"
               status={statusOf(gfg)}
             >
               <Headline
                 value={gfg.data?.solved}
                 label="solved"
-                color="#22c55e"
+                color="color-mix(in srgb, #22c55e, black var(--shade))"
                 side={[
                   ["Score", gfg.data?.score ?? "—"],
                   ["Monthly", gfg.data?.monthlyScore ?? "—"],
@@ -446,8 +446,8 @@ export function LiveStats() {
             handle={PROFILES.linkedin}
             href={`https://www.linkedin.com/in/${PROFILES.linkedin}/`}
             icon={FaLinkedin}
-            color="#3b82f6"
-            status={{ label: "LINKED", color: "#3b82f6" }}
+            color="color-mix(in srgb, #3b82f6, black var(--shade))"
+            status={{ label: "LINKED", color: "color-mix(in srgb, #3b82f6, black var(--shade))" }}
           >
             <div className="text-center">
               <img
@@ -465,7 +465,7 @@ export function LiveStats() {
                 <li
                   key={s}
                   className="px-2.5 py-1 rounded-full text-[11px] font-mono"
-                  style={{ color: "#3b82f6", background: "rgba(59,130,246,0.1)", border: "1px solid rgba(59,130,246,0.22)" }}
+                  style={{ color: "color-mix(in srgb, #3b82f6, black var(--shade))", background: "rgba(59,130,246,0.1)", border: "1px solid rgba(59,130,246,0.22)" }}
                 >
                   {s}
                 </li>

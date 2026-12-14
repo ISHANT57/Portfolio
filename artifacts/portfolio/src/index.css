@@ -137,8 +137,8 @@
   --t1: rgba(15,18,23,0.92);
   --t2: rgba(15,18,23,0.76);
   --t3: rgba(15,18,23,0.68);
-  --t4: rgba(15,18,23,0.62);
-  --t5: rgba(15,18,23,0.56);
+  --t4: rgba(15,18,23,0.70);
+  --t5: rgba(15,18,23,0.68);
   --t6: rgba(15,18,23,0.14);
   --b1: rgba(15,18,23,0.14);
   --b2: rgba(15,18,23,0.10);
@@ -157,20 +157,29 @@
 
   /* Accents and surfaces */
   --ac-1: #3967df;
-  --ac-2: #0073cf;
-  --ac-ink: #3967df;
-  --ac-3: #008cc0;
+  --ac-2: #0b5fb5;
+  --ac-ink: #2f55c4;
+  --ac-3: #0369a1;
   --ac-4: #0073cf;
   --ac-1-rgb: 57,103,223;
   --ac-2-rgb: 0,115,207;
-  --ac-ink-rgb: 57,103,223;
+  --ac-ink-rgb: 47,85,196;
   --ac-glow-rgb: 57,103,223;
   --ink-rgb: 15,18,23;
   --surface-solid: #ffffff;
   --tag-mix: black;
-  --ac-form: #3967df;
-  --ac-soft: #3967df;
-  --ac-label: #3967df;
+  --shade: 45%;
+  --dim: 0.70;
+  --gh-1: #9be9a8;
+  --gh-2: #40c463;
+  --gh-3: #30a14e;
+  --gh-4: #216e39;
+  --color-yellow-400: #92640a;
+  --color-blue-400: #1d4ed8;
+  --color-red-400: #dc2626;
+  --ac-form: #2f55c4;
+  --ac-soft: #2f55c4;
+  --ac-label: #2f55c4;
   --color-violet-500: #3967df;
   --color-violet-600: #3967df;
   --color-indigo-300: #3967df;
@@ -276,6 +285,15 @@
   --ink-rgb: 255,255,255;
   --surface-solid: rgba(12,12,22,0.85);
   --tag-mix: white;
+  --shade: 0%;
+  --dim: 0.5;
+  --gh-1: #0e4429;
+  --gh-2: #006d32;
+  --gh-3: #26a641;
+  --gh-4: #39d353;
+  --color-yellow-400: oklch(85.2% 0.199 91.936);
+  --color-blue-400: oklch(70.7% 0.165 254.624);
+  --color-red-400: oklch(70.4% 0.191 22.216);
   --ac-form: #7c5cfc;
   --ac-soft: #c4b5fd;
   --ac-label: hsl(255 60% 65%);
@@ -490,4 +508,9 @@
     from { transform: rotate(0deg); }
     to   { transform: rotate(360deg); }
   }
+}
+
+/* Faded text classes are too faint on a white page. */
+html:not(.dark) :is(.text-foreground\/50, .text-foreground\/55, .text-foreground\/60) {
+  color: color-mix(in srgb, hsl(var(--foreground)) 74%, transparent);
 }

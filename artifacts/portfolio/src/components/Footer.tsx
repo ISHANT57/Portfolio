@@ -14,10 +14,10 @@ const NAV_LINKS = [
 ];
 
 const SOCIALS = [
-  { icon: Github,        label: "GitHub",    href: "https://github.com/ISHANT57",                        color: "#e2e8f0" },
-  { icon: Linkedin,      label: "LinkedIn",  href: "https://linkedin.com/in/ishant-bhoyar-555413214",    color: "#0ea5e9" },
-  { icon: SiInstagram,   label: "Instagram", href: "https://instagram.com/ishant_bhoyar",                color: "#e1306c" },
-  { icon: SiLeetcode,    label: "LeetCode",  href: "https://leetcode.com/u/Ishant_57/",                  color: "#f97316" },
+  { icon: Github,        label: "GitHub",    href: "https://github.com/ISHANT57",                        color: "color-mix(in srgb, #e2e8f0, black var(--shade))" },
+  { icon: Linkedin,      label: "LinkedIn",  href: "https://linkedin.com/in/ishant-bhoyar-555413214",    color: "color-mix(in srgb, #0ea5e9, black var(--shade))" },
+  { icon: SiInstagram,   label: "Instagram", href: "https://instagram.com/ishant_bhoyar",                color: "color-mix(in srgb, #e1306c, black var(--shade))" },
+  { icon: SiLeetcode,    label: "LeetCode",  href: "https://leetcode.com/u/Ishant_57/",                  color: "color-mix(in srgb, #f97316, black var(--shade))" },
 ];
 
 export function Footer() {
@@ -67,7 +67,7 @@ export function Footer() {
                   <a
                     href={link.href}
                     className="text-sm transition-colors duration-200 hover:text-foreground"
-                    style={{ color: "rgba(var(--ink-rgb),0.5)" }}
+                    style={{ color: "rgba(var(--ink-rgb),var(--dim))" }}
                   >
                     {link.label}
                   </a>
@@ -91,13 +91,13 @@ export function Footer() {
               <button
                 onClick={() => { navigator.clipboard.writeText("ishantbhoyar59@gmail.com"); }}
                 className="flex items-center gap-2.5 text-sm transition-colors duration-200 hover:text-foreground group"
-                style={{ color: "rgba(var(--ink-rgb),0.5)" }}
+                style={{ color: "rgba(var(--ink-rgb),var(--dim))" }}
                 title="Click to copy"
               >
                 <Mail className="w-3.5 h-3.5 shrink-0 group-hover:text-violet-400 transition-colors" />
                 ishantbhoyar59@gmail.com
               </button>
-              <div className="flex items-center gap-2.5 text-sm" style={{ color: "rgba(var(--ink-rgb),0.5)" }}>
+              <div className="flex items-center gap-2.5 text-sm" style={{ color: "rgba(var(--ink-rgb),var(--dim))" }}>
                 <Phone className="w-3.5 h-3.5 shrink-0" />
                 +91 7798881236
               </div>
