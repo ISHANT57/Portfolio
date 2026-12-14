@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import {
   SiGithub, SiNextdotjs, SiTypescript, SiExpo, SiSupabase, SiPostgresql, SiSqlite, SiTurborepo,
 } from "react-icons/si";
 import { goExternal } from "@/lib/utils";
+import { ProjectDialog } from "./ProjectDialog";
 
 // Businesses that confirmed their use of Alarsio and agreed to be named (November 2026).
 const users = [
@@ -28,7 +30,17 @@ const highlights = [
   "Team of four. My modules: Identity & Access, Workforce and, paired, Wage Summaries, plus web UI design",
 ];
 
+const alarsio = {
+  id: "alarsio",
+  title: "Alarsio",
+  demo: "https://www.alarsio.com/",
+  github: "https://github.com/alarsio-labs/alarsio-web",
+  screenshotUrl: "/screenshots/alarsio.jpg",
+};
+
 export function FeaturedProject() {
+  const [detailsOpen, setDetailsOpen] = useState(false);
+
   return (
     <section id="featured" className="py-28 relative overflow-hidden">
       {/* Dramatic lighting */}
@@ -62,11 +74,12 @@ export function FeaturedProject() {
             transition={{ duration: 0.6 }}
             className="min-w-0 space-y-6"
           >
-            <a
-              href="https://www.alarsio.com/"
-              target="_blank"
-              rel="noreferrer"
-              className="glass-card rounded-2xl overflow-hidden block transition-transform hover:-translate-y-1"
+            <button
+              type="button"
+              onClick={() => setDetailsOpen(true)}
+              aria-haspopup="dialog"
+              aria-label="Alarsio project details"
+              className="glass-card rounded-2xl overflow-hidden block w-full text-left transition-transform hover:-translate-y-1"
             >
               <div className="flex items-center gap-3 px-4 py-3" style={{ borderBottom: "1px solid var(--b3)" }}>
                 <span aria-hidden="true" className="flex gap-1.5">
@@ -83,7 +96,7 @@ export function FeaturedProject() {
                 loading="lazy"
                 className="w-full aspect-[788/500] object-cover object-left"
               />
-            </a>
+            </button>
 
             <div>
               <h3 className="text-sm font-mono text-foreground/60 mb-3 tracking-widest">IN DAILY USE SINCE 6 NOV 2026</h3>
@@ -155,6 +168,15 @@ export function FeaturedProject() {
 
             {/* CTA buttons */}
             <div className="flex flex-wrap gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setDetailsOpen(true)}
+                aria-haspopup="dialog"
+                className="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:-translate-y-0.5"
+                style={{ background: "var(--s2)", border: "1px solid var(--b2)", color: "var(--t1)" }}
+              >
+                Project details
+              </button>
               <a
                 href="https://github.com/alarsio-labs/alarsio-web"
                 target="_blank"
@@ -189,6 +211,8 @@ export function FeaturedProject() {
           </motion.div>
         </div>
       </div>
+
+      <ProjectDialog project={detailsOpen ? alarsio : null} onClose={() => setDetailsOpen(false)} />
     </section>
   );
 }

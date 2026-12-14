@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Globe, Code2 } from "lucide-react";
+import { ProjectDialog } from "./ProjectDialog";
 
 interface Project {
   id: string;
@@ -28,7 +29,7 @@ const projects: Project[] = [
   {
     id: "02",
     title: "Goqii Transcriber",
-    description: "Clinical consultation transcription and analysis platform. Real-time audio transcription, SOAP note generation, medication logging, and ambient clinical intelligence for healthcare professionals.",
+    description: "Clinical consultation transcription and analysis platform. Consented audio recording, transcription after the visit, SOAP note drafting, medication logging, and ambient clinical intelligence for healthcare professionals.",
     tech: ["TypeScript", "React", "Node.js", "Audio Processing", "AI/NLP", "Healthcare"],
     github: "https://github.com/ISHANT57/Goqii-Transcriber-",
     demo: "https://goqii-transcriber-web.vercel.app/",
@@ -187,7 +188,7 @@ function ProjectThumbnail({ project }: { project: Project }) {
   );
 }
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
   const visibleTech = project.tech.slice(0, MAX_TAGS);
   const extraCount = project.tech.length - MAX_TAGS;
 
@@ -197,7 +198,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
-      className="group flex flex-col rounded-2xl overflow-hidden transition-all duration-300"
+      className="group flex flex-col rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer"
+      onClick={onOpen}
       style={{
         background: "rgba(12, 12, 22, 0.85)",
         border: "1px solid rgba(255,255,255,0.065)",
@@ -236,7 +238,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           className="text-base font-bold leading-snug transition-colors duration-200"
           style={{ color: "rgba(255,255,255,0.92)" }}
         >
-          {project.title}
+          <button type="button" aria-haspopup="dialog" className="text-left hover:underline underline-offset-4">
+            {project.title}
+          </button>
         </h3>
 
         {/* Description */}
@@ -270,8 +274,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           )}
         </div>
 
-        {/* Action buttons */}
-        <div className="flex gap-2 pt-1">
+        {/* Action buttons: their clicks must not also open the details */}
+        <div className="flex gap-2 pt-1" onClick={(e) => e.stopPropagation()}>
           {project.demo ? (
             <a
               href={project.demo}
@@ -339,6 +343,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 export function Projects() {
+  const [selected, setSelected] = useState<Project | null>(null);
+
   return (
     <section id="projects" className="py-28 relative overflow-hidden">
       <div className="orb w-[500px] h-[400px] bg-violet-600/12 top-1/4 -left-32" />
@@ -375,10 +381,12 @@ export function Projects() {
         {/* Projects grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {projects.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} />
+            <ProjectCard key={project.id} project={project} index={i} onOpen={() => setSelected(project)} />
           ))}
         </div>
       </div>
+
+      <ProjectDialog project={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }
