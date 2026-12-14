@@ -63,6 +63,7 @@ export function CommandPalette() {
     { id: "nav-about", label: "About", icon: User, group: "Navigate", action: () => scrollTo("about") },
     { id: "nav-skills", label: "Skills", icon: Code, group: "Navigate", action: () => scrollTo("skills") },
     { id: "nav-projects", label: "Projects", icon: ExternalLink, group: "Navigate", action: () => scrollTo("projects") },
+    { id: "nav-building", label: "Now Building", icon: Terminal, group: "Navigate", action: () => scrollTo("building"), keywords: ["alarsio"] },
     { id: "nav-stats", label: "Live Stats", icon: Cpu, group: "Navigate", action: () => scrollTo("stats"), keywords: ["github", "leetcode", "contributions"] },
     { id: "nav-contact", label: "Contact", icon: Mail, group: "Navigate", action: () => scrollTo("contact") },
     { id: "copy-email", label: "Copy Email Address", description: "ishantbhoyar59@gmail.com", icon: Copy, group: "Actions", action: copyEmail },

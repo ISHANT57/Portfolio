@@ -6,6 +6,7 @@ import { Experience } from "@/components/Experience";
 import { Skills } from "@/components/Skills";
 import { FeaturedProject } from "@/components/FeaturedProject";
 import { Projects } from "@/components/Projects";
+import { NowBuilding } from "@/components/NowBuilding";
 import { LiveStats } from "@/components/LiveStats";
 import { Achievements } from "@/components/Achievements";
 import { Contact } from "@/components/Contact";
@@ -24,6 +25,7 @@ export default function Home() {
         <Skills />
         <FeaturedProject />
         <Projects />
+        <NowBuilding />
         <LiveStats />
         <Achievements />
         <Contact />
