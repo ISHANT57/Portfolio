@@ -142,16 +142,11 @@ export function Hero() {
                 </Button>
               </a> */}
               <a
-  href="https://drive.google.com/uc?export=download&id=1OeppecoYMGZJqJGB0ByMHyIjXhSnUK9G"
-  target="_blank"
-  rel="noreferrer"
-  onClick={(e) => {
-    e.preventDefault();
-    goExternal("https://drive.google.com/uc?export=download&id=1OeppecoYMGZJqJGB0ByMHyIjXhSnUK9G");
-  }}
-  data-testid="btn-download-resume"
->
-  <Button
+                href={`${import.meta.env.BASE_URL}Ishant_Bhoyar_Resume.pdf`}
+                download="Ishant_Bhoyar_Resume.pdf"
+                data-testid="btn-download-resume"
+              >
+                <Button
     variant="outline"
     size="lg"
     className="font-semibold px-6 gap-2 transition-all duration-300"
