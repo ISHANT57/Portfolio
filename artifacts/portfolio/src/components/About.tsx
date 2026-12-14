@@ -104,23 +104,23 @@ export function About() {
               <pre tabIndex={0} aria-label="Code sample, scrollable" className="text-[13px] leading-relaxed overflow-x-auto">
                 <code>
                   <span style={{ color: "var(--t5)" }}>{"{"}</span>{"\n"}
-                  {"  "}<span style={{ color: "#60a5fa" }}>"name"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "#4ade80" }}>"Ishant Bhoyar"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
-                  {"  "}<span style={{ color: "#60a5fa" }}>"role"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "#4ade80" }}>"Full Stack Developer & AI Engineer"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
-                  {"  "}<span style={{ color: "#60a5fa" }}>"location"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "#4ade80" }}>"Lucknow, India"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
-                  {"  "}<span style={{ color: "#60a5fa" }}>"education"</span><span style={{ color: "var(--t5)" }}>: {"{"}</span>{"\n"}
-                  {"    "}<span style={{ color: "#60a5fa" }}>"degree"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "#4ade80" }}>"B.Tech CS"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
-                  {"    "}<span style={{ color: "#60a5fa" }}>"university"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "#4ade80" }}>"Sitare University with SRMU"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
-                  {"    "}<span style={{ color: "#60a5fa" }}>"gpa"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "var(--ac-3)" }}>7.94</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
-                  {"    "}<span style={{ color: "#60a5fa" }}>"graduation"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "#4ade80" }}>"May 2027"</span>{"\n"}
+                  {"  "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"name"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }}>"Ishant Bhoyar"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
+                  {"  "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"role"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }}>"Full Stack Developer & AI Engineer"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
+                  {"  "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"location"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }}>"Lucknow, India"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
+                  {"  "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"education"</span><span style={{ color: "var(--t5)" }}>: {"{"}</span>{"\n"}
+                  {"    "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"degree"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }}>"B.Tech CS"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
+                  {"    "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"university"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }}>"Sitare University with SRMU"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
+                  {"    "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"gpa"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "var(--ac-3)" }}>7.94</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
+                  {"    "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"graduation"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }}>"May 2027"</span>{"\n"}
                   {"  "}<span style={{ color: "var(--t5)" }}>{"}"}</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
-                  {"  "}<span style={{ color: "#60a5fa" }}>"scholarship"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "var(--ac-3)" }}>true</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
-                  {"  "}<span style={{ color: "#60a5fa" }}>"specializations"</span><span style={{ color: "var(--t5)" }}>: [</span>{"\n"}
-                  {"    "}<span style={{ color: "#4ade80" }}>"Autonomous AI Agents"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
-                  {"    "}<span style={{ color: "#4ade80" }}>"Hybrid RAG & Vector Search"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
-                  {"    "}<span style={{ color: "#4ade80" }}>"Full Stack (Next.js / Node)"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
-                  {"    "}<span style={{ color: "#4ade80" }}>"AI-driven Health Tech"</span>{"\n"}
+                  {"  "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"scholarship"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "var(--ac-3)" }}>true</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
+                  {"  "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"specializations"</span><span style={{ color: "var(--t5)" }}>: [</span>{"\n"}
+                  {"    "}<span style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }}>"Autonomous AI Agents"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
+                  {"    "}<span style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }}>"Hybrid RAG & Vector Search"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
+                  {"    "}<span style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }}>"Full Stack (Next.js / Node)"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
+                  {"    "}<span style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }}>"AI-driven Health Tech"</span>{"\n"}
                   {"  "}<span style={{ color: "var(--t5)" }}>],</span>{"\n"}
-                  {"  "}<span style={{ color: "#60a5fa" }}>"open_to_work"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "var(--ac-3)" }}>true</span>{"\n"}
+                  {"  "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"open_to_work"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "var(--ac-3)" }}>true</span>{"\n"}
                   <span style={{ color: "var(--t5)" }}>{"}"}</span>{"\n"}
                   <span className="inline-block w-2 h-4 animate-pulse" style={{ background: "var(--ac-ink)", marginTop: "4px" }} />
                 </code>

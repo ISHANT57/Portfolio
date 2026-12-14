@@ -14,13 +14,13 @@ const users = [
 ];
 
 const techStack = [
-  { name: "Next.js", icon: SiNextdotjs, color: "#64748b" },
-  { name: "TypeScript", icon: SiTypescript, color: "#3b82f6" },
-  { name: "Expo / React Native", icon: SiExpo, color: "#64748b" },
-  { name: "Supabase", icon: SiSupabase, color: "#10b981" },
-  { name: "PostgreSQL + RLS", icon: SiPostgresql, color: "#60a5fa" },
-  { name: "SQLite", icon: SiSqlite, color: "#38bdf8" },
-  { name: "Turborepo", icon: SiTurborepo, color: "#f43f5e" },
+  { name: "Next.js", icon: SiNextdotjs, color: "color-mix(in srgb, #64748b, black var(--shade))" },
+  { name: "TypeScript", icon: SiTypescript, color: "color-mix(in srgb, #3b82f6, black var(--shade))" },
+  { name: "Expo / React Native", icon: SiExpo, color: "color-mix(in srgb, #64748b, black var(--shade))" },
+  { name: "Supabase", icon: SiSupabase, color: "color-mix(in srgb, #10b981, black var(--shade))" },
+  { name: "PostgreSQL + RLS", icon: SiPostgresql, color: "color-mix(in srgb, #60a5fa, black var(--shade))" },
+  { name: "SQLite", icon: SiSqlite, color: "color-mix(in srgb, #38bdf8, black var(--shade))" },
+  { name: "Turborepo", icon: SiTurborepo, color: "color-mix(in srgb, #f43f5e, black var(--shade))" },
 ];
 
 const highlights = [

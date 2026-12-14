@@ -29,17 +29,17 @@ const directContacts = [
     icon: MapPin,
     label: "LOCATION",
     value: "Sitare University, Lucknow",
-    color: "#60a5fa",
+    color: "color-mix(in srgb, #60a5fa, black var(--shade))",
     action: null,
     testId: "contact-location",
   },
 ];
 
 const socials = [
-  { icon: Github,        label: "GitHub",    href: "https://github.com/ISHANT57",                        color: "#e2e8f0" },
-  { icon: LinkedinIcon,  label: "LinkedIn",  href: "https://linkedin.com/in/ishant-bhoyar-555413214",    color: "#0ea5e9" },
-  { icon: SiInstagram,   label: "Instagram", href: "https://instagram.com/ishant_bhoyar",                color: "#e1306c" },
-  { icon: SiLeetcode,    label: "LeetCode",  href: "https://leetcode.com/u/Ishant_57/",                  color: "#f97316" },
+  { icon: Github,        label: "GitHub",    href: "https://github.com/ISHANT57",                        color: "color-mix(in srgb, #e2e8f0, black var(--shade))" },
+  { icon: LinkedinIcon,  label: "LinkedIn",  href: "https://linkedin.com/in/ishant-bhoyar-555413214",    color: "color-mix(in srgb, #0ea5e9, black var(--shade))" },
+  { icon: SiInstagram,   label: "Instagram", href: "https://instagram.com/ishant_bhoyar",                color: "color-mix(in srgb, #e1306c, black var(--shade))" },
+  { icon: SiLeetcode,    label: "LeetCode",  href: "https://leetcode.com/u/Ishant_57/",                  color: "color-mix(in srgb, #f97316, black var(--shade))" },
 ];
 
 export function Contact() {
@@ -158,7 +158,7 @@ export function Contact() {
                 >
                   <div className="w-16 h-16 rounded-full flex items-center justify-center"
                     style={{ background: "rgba(74,222,128,0.12)", border: "1px solid rgba(74,222,128,0.25)" }}>
-                    <Check className="w-8 h-8" style={{ color: "#4ade80" }} />
+                    <Check className="w-8 h-8" style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }} />
                   </div>
                   <p className="text-lg font-bold" style={{ color: "rgba(var(--ink-rgb),0.9)" }}>Message Sent!</p>
                   <p className="text-sm text-center" style={{ color: "rgba(var(--ink-rgb),0.62)" }}>
@@ -314,7 +314,7 @@ export function Contact() {
                         <AnimatePresence mode="wait" initial={false}>
                           {isEmail && copied ? (
                             <motion.span key="check" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={{ duration: 0.15 }}>
-                              <Check className="w-4 h-4" style={{ color: "#4ade80" }} />
+                              <Check className="w-4 h-4" style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }} />
                             </motion.span>
                           ) : (
                             <motion.span key="icon" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={{ duration: 0.15 }}>
@@ -326,7 +326,7 @@ export function Contact() {
                       <div className="min-w-0">
                         <p className="text-[10px] font-mono tracking-widest mb-0.5" style={{ color: "rgba(var(--ink-rgb),0.62)" }}>{item.label}</p>
                         <p className="text-sm font-semibold truncate transition-colors duration-200 group-hover:text-foreground"
-                          style={{ color: isEmail && copied ? "#4ade80" : "rgba(var(--ink-rgb),0.8)" }}>
+                          style={{ color: isEmail && copied ? "color-mix(in srgb, #4ade80, black var(--shade))" : "rgba(var(--ink-rgb),0.8)" }}>
                           {isEmail && copied ? "Copied!" : item.value}
                         </p>
                       </div>
@@ -353,7 +353,7 @@ export function Contact() {
                       style={{
                         background: "rgba(var(--ink-rgb),0.05)",
                         border: "1px solid rgba(var(--ink-rgb),0.08)",
-                        color: "rgba(var(--ink-rgb),0.55)",
+                        color: "rgba(var(--ink-rgb),var(--dim))",
                       }}
                       onMouseEnter={e => {
                         (e.currentTarget as HTMLButtonElement).style.background = `color-mix(in srgb, ${social.color} 8%, transparent)`;
@@ -363,7 +363,7 @@ export function Contact() {
                       onMouseLeave={e => {
                         (e.currentTarget as HTMLButtonElement).style.background = "rgba(var(--ink-rgb),0.05)";
                         (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(var(--ink-rgb),0.08)";
-                        (e.currentTarget as HTMLButtonElement).style.color = "rgba(var(--ink-rgb),0.55)";
+                        (e.currentTarget as HTMLButtonElement).style.color = "rgba(var(--ink-rgb),var(--dim))";
                       }}
                       title={social.label}
                       aria-label={social.label}

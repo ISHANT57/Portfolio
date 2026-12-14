@@ -299,7 +299,7 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
               style={{
                 background: "rgba(var(--ink-rgb),0.02)",
                 border: "1px solid rgba(var(--ink-rgb),0.05)",
-                color: "rgba(var(--ink-rgb),0.5)",
+                color: "rgba(var(--ink-rgb),var(--dim))",
               }}
             >
               <Globe className="w-3.5 h-3.5" aria-hidden="true" />
@@ -329,7 +329,7 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
               style={{
                 background: "rgba(var(--ink-rgb),0.02)",
                 border: "1px solid rgba(var(--ink-rgb),0.05)",
-                color: "rgba(var(--ink-rgb),0.5)",
+                color: "rgba(var(--ink-rgb),var(--dim))",
               }}
             >
               <Code2 className="w-3.5 h-3.5" aria-hidden="true" />
