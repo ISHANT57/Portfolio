@@ -4,6 +4,16 @@ import { goExternal } from "@/lib/utils";
 
 const projects = [
   {
+    name: "GOQII Bridge",
+    url: null, // private repository
+    points: [
+      "Real-time multi-tenant messaging for experts and coaches, built from scratch as sole contributor in 19 days: 65 merged pull requests, 41 database migrations, 20 API modules and 82 test files",
+      "Tenant isolation enforced in one Prisma client extension covering 21 models, with role-based access for 4 roles",
+      "Messages are saved to PostgreSQL before they are announced over Socket.IO, so a dropped connection does not lose one",
+    ],
+    tech: ["TypeScript", "Node.js", "React", "PostgreSQL", "Prisma", "Socket.IO"],
+  },
+  {
     name: "Goqii Transcriber",
     url: "https://github.com/ISHANT57/Goqii-Transcriber-",
     points: [
@@ -86,22 +96,29 @@ export function Experience() {
               </div>
 
               <p className="text-sm text-foreground/55 leading-relaxed mb-5">
-                Building healthcare software: clinical consultation transcription with SOAP-note and
-                prescription drafting, and a multi-tenant patient management platform.
+                Building real-time and healthcare software: a multi-tenant messaging platform, clinical consultation
+                transcription with SOAP-note and prescription drafting, and patient management.
               </p>
 
               <div className="space-y-5">
                 {projects.map((p) => (
                   <div key={p.name} className="rounded-xl p-4" style={{ background: "var(--s2)", border: "1px solid var(--b3)" }}>
-                    <a
-                      href={p.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground hover:text-indigo-400"
-                    >
-                      {p.name}
-                      <ExternalLink aria-hidden="true" className="w-3 h-3" />
-                    </a>
+                    {p.url ? (
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground hover:text-indigo-400"
+                      >
+                        {p.name}
+                        <ExternalLink aria-hidden="true" className="w-3 h-3" />
+                      </a>
+                    ) : (
+                      <p className="text-sm font-semibold text-foreground">
+                        {p.name}
+                        <span className="ml-2 text-[11px] font-mono font-normal" style={{ color: "var(--t4)" }}>private repository</span>
+                      </p>
+                    )}
                     <ul className="mt-2 space-y-1.5 list-disc pl-4 marker:text-indigo-400">
                       {p.points.map((point) => (
                         <li key={point} className="text-sm leading-relaxed" style={{ color: "var(--t2)" }}>{point}</li>
