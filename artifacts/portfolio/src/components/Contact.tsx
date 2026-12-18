@@ -6,12 +6,40 @@ import { Linkedin as LinkedinIcon } from "lucide-react";
 import { goExternal } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 
-// Set VITE_API_URL to a deployed api-server to store messages there. Without it (or if that
-// server fails) the form opens the visitor's mail app with the message filled in.
-const API_BASE_URL: string | undefined = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:5000" : undefined);
+// Messages go straight to the inbox: Web3Forms first, FormSubmit if that fails, and a
+// prefilled email in the visitor's mail app as the last resort. The Web3Forms key is public
+// by design: it can only deliver to the address it was issued for.
 const CONTACT_EMAIL = "ishantbhoyar59@gmail.com";
+const WEB3FORMS_KEY = "4e828369-74b0-48c5-bc3d-95914ea4a0c2";
 
-function openMailDraft(form: { name: string; email: string; message: string }) {
+type ContactForm = { name: string; email: string; message: string };
+
+async function postJson(url: string, body: object) {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(15_000),
+  });
+  const data = await res.json();
+  // FormSubmit answers success as the string "true".
+  if (!res.ok || !(data.success === true || data.success === "true")) throw new Error(data.message);
+}
+
+async function deliver(form: ContactForm) {
+  const subject = `Portfolio message from ${form.name}`;
+  try {
+    await postJson("https://api.web3forms.com/submit", {
+      access_key: WEB3FORMS_KEY, subject, from_name: "Portfolio contact form", replyto: form.email, ...form,
+    });
+  } catch {
+    await postJson(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+      _subject: subject, _template: "table", _captcha: "false", _replyto: form.email, ...form,
+    });
+  }
+}
+
+function openMailDraft(form: ContactForm) {
   const subject = `Portfolio message from ${form.name}`;
   const body = `${form.message}\n\n— ${form.name} (${form.email})`;
   window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -75,24 +103,8 @@ export function Contact() {
 
     setSending(true);
 
-    if (!API_BASE_URL) {
-      openMailDraft(form);
-      setViaEmail(true);
-      setSubmitted(true);
-      toast({ title: "Opening your mail app", description: "Your message is ready to send." });
-      setSending(false);
-      return;
-    }
-
     try {
-      const response = await fetch(`${API_BASE_URL}/api/contact`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-        signal: AbortSignal.timeout(15_000),
-      });
-      const data = await response.json();
-      if (!data.success) throw new Error(data.message);
+      await deliver(form);
       setViaEmail(false);
       setSubmitted(true);
       toast({ title: "Success", description: "Message sent successfully" });
@@ -100,7 +112,7 @@ export function Contact() {
       openMailDraft(form);
       setViaEmail(true);
       setSubmitted(true);
-      toast({ title: "Opening your mail app", description: "The server didn't answer, so your message is ready to send by email." });
+      toast({ title: "Opening your mail app", description: "The message couldn't be sent from here, so it's ready to send by email." });
     } finally {
       setSending(false);
     }
