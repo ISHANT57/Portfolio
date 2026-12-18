@@ -6,7 +6,16 @@ import { Linkedin as LinkedinIcon } from "lucide-react";
 import { goExternal } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:5000";
+// Set VITE_API_URL to a deployed api-server to store messages there. Without it (or if that
+// server fails) the form opens the visitor's mail app with the message filled in.
+const API_BASE_URL: string | undefined = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:5000" : undefined);
+const CONTACT_EMAIL = "ishantbhoyar59@gmail.com";
+
+function openMailDraft(form: { name: string; email: string; message: string }) {
+  const subject = `Portfolio message from ${form.name}`;
+  const body = `${form.message}\n\n— ${form.name} (${form.email})`;
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 const directContacts = [
   {
@@ -47,6 +56,7 @@ export function Contact() {
   const [copied, setCopied] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
+  const [viaEmail, setViaEmail] = useState(false);
   const [sending, setSending] = useState(false);
 
   const handleEmailCopy = () => {
@@ -65,39 +75,32 @@ export function Contact() {
 
     setSending(true);
 
+    if (!API_BASE_URL) {
+      openMailDraft(form);
+      setViaEmail(true);
+      setSubmitted(true);
+      toast({ title: "Opening your mail app", description: "Your message is ready to send." });
+      setSending(false);
+      return;
+    }
+
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/contact`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(form),
-        },
-      );
-
-      const data = await response.json();
-
-      if (data.success) {
-        setSubmitted(true);
-        toast({
-          title: "Success",
-          description: "Message sent successfully",
-        });
-      } else {
-        toast({
-          title: "Failed",
-          description: data.message,
-          variant: "destructive",
-        });
-      }
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Server connection failed",
-        variant: "destructive",
+      const response = await fetch(`${API_BASE_URL}/api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+        signal: AbortSignal.timeout(15_000),
       });
+      const data = await response.json();
+      if (!data.success) throw new Error(data.message);
+      setViaEmail(false);
+      setSubmitted(true);
+      toast({ title: "Success", description: "Message sent successfully" });
+    } catch {
+      openMailDraft(form);
+      setViaEmail(true);
+      setSubmitted(true);
+      toast({ title: "Opening your mail app", description: "The server didn't answer, so your message is ready to send by email." });
     } finally {
       setSending(false);
     }
@@ -160,9 +163,11 @@ export function Contact() {
                     style={{ background: "rgba(74,222,128,0.12)", border: "1px solid rgba(74,222,128,0.25)" }}>
                     <Check className="w-8 h-8" style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }} />
                   </div>
-                  <p className="text-lg font-bold" style={{ color: "rgba(var(--ink-rgb),0.9)" }}>Message Sent!</p>
+                  <p className="text-lg font-bold" style={{ color: "rgba(var(--ink-rgb),0.9)" }}>{viaEmail ? "Almost there!" : "Message Sent!"}</p>
                   <p className="text-sm text-center" style={{ color: "rgba(var(--ink-rgb),0.62)" }}>
-                    Thanks {form.name}! I'll be in touch soon.
+                    {viaEmail
+                      ? <>Thanks {form.name}! Press send in your mail app, or write to {CONTACT_EMAIL}.</>
+                      : <>Thanks {form.name}! I'll be in touch soon.</>}
                   </p>
                   <button
                     onClick={() => { setSubmitted(false); setForm({ name: "", email: "", message: "" }); }}

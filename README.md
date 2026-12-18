@@ -2,7 +2,7 @@
 
 Personal portfolio of a full-stack developer and AI engineer: projects, experience, skills and contact, in a single-page React site with a dark and a light theme.
 
-**Live site:** https://ishant-portfolio-sxef.onrender.com
+**Live site:** https://ishantportfolio.vercel.app
 
 > **Status:** this repository is the site that is currently deployed at the URL above.
 > [ISHANT57/ishant-portfolio](https://github.com/ISHANT57/ishant-portfolio) is a newer, Neovim-style rebuild of the
