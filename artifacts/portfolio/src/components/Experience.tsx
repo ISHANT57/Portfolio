@@ -77,7 +77,7 @@ export function Experience() {
                     <Briefcase className="w-5 h-5" style={{ color: "var(--ac-ink)" }} />
                   </div>
                   <div>
-                    <h3 className="font-bold text-lg text-foreground leading-tight">Software Developer Intern</h3>
+                    <h3 className="font-bold text-lg text-foreground leading-tight">Software Engineer Intern</h3>
                     <button
                       onClick={() => goExternal("https://goqii.com/in-en")}
                       className="flex items-center gap-1.5 text-sm mt-1 transition-colors hover:text-indigo-300"
@@ -91,12 +91,12 @@ export function Experience() {
                 </div>
                 <span className="text-xs font-mono px-3 py-1.5 rounded-lg whitespace-nowrap"
                   style={{ background: "rgba(var(--ac-1-rgb),0.12)", color: "var(--ac-ink)", border: "1px solid rgba(var(--ac-1-rgb),0.2)" }}>
-                  Jun 2026 – Present
+                  Jun 2026 – Dec 2026
                 </span>
               </div>
 
               <p className="text-sm text-foreground/55 leading-relaxed mb-5">
-                Building real-time and healthcare software: a multi-tenant messaging platform, clinical consultation
+                Built real-time and healthcare software: a multi-tenant messaging platform, clinical consultation
                 transcription with SOAP-note and prescription drafting, and patient management.
               </p>
 

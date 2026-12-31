@@ -44,7 +44,7 @@ export function About() {
                 <h3 className="text-base font-bold text-foreground">B.Tech Computer Science</h3>
                 <span className="text-xs font-mono px-2.5 py-1 rounded-full"
                   style={{ background: "rgba(var(--ac-1-rgb),0.12)", color: "var(--ac-ink)", border: "1px solid rgba(var(--ac-1-rgb),0.2)" }}>
-                  2023 → 2027
+                  2024 → 2028
                 </span>
               </div>
               <div className="flex flex-col gap-1.5">
@@ -54,7 +54,7 @@ export function About() {
                 </p>
                 <p className="flex items-center gap-2 text-sm text-foreground/60">
                   <Calendar className="w-3.5 h-3.5 shrink-0" />
-                  Expected completion May 2027
+                  Expected completion May 2028
                 </p>
                 <p className="text-sm font-mono mt-1 font-semibold" style={{ color: "var(--ac-ink)" }}>
                   GPA: 8.0+ / 10
@@ -111,7 +111,7 @@ export function About() {
                   {"    "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"degree"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }}>"B.Tech CS"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
                   {"    "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"university"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }}>"Sitare University with SRMU"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
                   {"    "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"gpa"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "var(--ac-3)" }}>"8.0+"</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
-                  {"    "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"graduation"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }}>"May 2027"</span>{"\n"}
+                  {"    "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"graduation"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "color-mix(in srgb, #4ade80, black var(--shade))" }}>"May 2028"</span>{"\n"}
                   {"  "}<span style={{ color: "var(--t5)" }}>{"}"}</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
                   {"  "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"scholarship"</span><span style={{ color: "var(--t5)" }}>: </span><span style={{ color: "var(--ac-3)" }}>true</span><span style={{ color: "var(--t5)" }}>,</span>{"\n"}
                   {"  "}<span style={{ color: "color-mix(in srgb, #60a5fa, black var(--shade))" }}>"specializations"</span><span style={{ color: "var(--t5)" }}>: [</span>{"\n"}
