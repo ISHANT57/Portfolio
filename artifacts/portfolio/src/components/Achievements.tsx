@@ -56,7 +56,7 @@ export function Achievements() {
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
                     style={{ background: "radial-gradient(ellipse at 80% 20%, rgba(var(--ac-1-rgb),0.06) 0%, transparent 60%)" }} />
 
-                  <span className="text-xs font-mono mb-3 block" style={{ color: "var(--ac-ink)" }}>Aug 2023 – May 2027</span>
+                  <span className="text-xs font-mono mb-3 block" style={{ color: "var(--ac-ink)" }}>Aug 2024 – May 2028</span>
                   <h4 className="font-bold text-lg text-foreground mb-1">B.Tech Computer Science</h4>
                   <p className="text-sm text-foreground/55 mb-4">Sitare University with SRMU, Lucknow, India</p>
                   <div className="flex items-center gap-3">
