@@ -58,13 +58,13 @@ const projects: Project[] = [
   },
   {
     id: "05",
-    title: "GitHub Profile Tracker",
-    description: "Developer analytics dashboard visualising GitHub profile stats — repositories, contributions, top languages, and activity trends — powered by the GitHub REST API.",
-    tech: ["React", "TypeScript", "GitHub API", "Chart.js", "Tailwind CSS"],
+    title: "Sitare GitHub Tracker",
+    description: "GitHub analytics for more than 140 Sitare University students: a daily sync turns commits, pull requests and issues into leaderboards, trends and at-risk alerts.",
+    tech: ["TypeScript", "React", "Express", "PostgreSQL", "Drizzle ORM", "GitHub API", "Docker"],
     github: "https://github.com/ISHANT57/sitare-github-tracker",
-    demo: "https://sitare-github-tracker.onrender.com",
+    demo: "https://sitare-github-tracking-system.onrender.com/",
     accentColor: "#f97316",
-    screenshotUrl: "/screenshots/git-tracker.webp",
+    screenshotUrl: "/screenshots/sitare-github-tracker.webp",
   },
   {
     id: "06",
