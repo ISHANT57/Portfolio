@@ -11,6 +11,8 @@ export interface ProjectDetail {
   built: string;
   architecture?: string[];
   features?: string[];
+  /** Pictures of the product itself, shown with sample data. */
+  gallery?: { src: string; caption: string }[];
   stack: string[];
 }
 
