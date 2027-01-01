@@ -61,7 +61,7 @@ const projects: Project[] = [
     title: "GitHub Profile Tracker",
     description: "Developer analytics dashboard visualising GitHub profile stats — repositories, contributions, top languages, and activity trends — powered by the GitHub REST API.",
     tech: ["React", "TypeScript", "GitHub API", "Chart.js", "Tailwind CSS"],
-    github: "https://github.com/ISHANT57/Git-Tracker-",
+    github: "https://github.com/ISHANT57/sitare-github-tracker",
     demo: "https://sitare-github-tracker.onrender.com",
     accentColor: "#f97316",
     screenshotUrl: "/screenshots/git-tracker.webp",
