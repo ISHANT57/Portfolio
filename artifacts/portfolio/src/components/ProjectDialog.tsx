@@ -79,6 +79,21 @@ export function ProjectDialog({ project, onClose }: { project: DialogProject | n
                 </Block>
               )}
 
+              {info.gallery && (
+                <Block title="Inside the app">
+                  <ul className="space-y-4">
+                    {info.gallery.map((shot) => (
+                      <li key={shot.src}>
+                        <a href={shot.src} target="_blank" rel="noopener noreferrer" className="block rounded-xl overflow-hidden" style={{ border: "1px solid var(--b2)" }}>
+                          <img src={shot.src} alt={shot.caption} loading="lazy" width={960} height={600} className="w-full h-auto" />
+                        </a>
+                        <p className="text-xs mt-1.5" style={{ color: "var(--t4)" }}>{shot.caption}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </Block>
+              )}
+
               {info.features && (
                 <Block title="Features">
                   <ul className="grid sm:grid-cols-2 gap-2">

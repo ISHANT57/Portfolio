@@ -11,6 +11,8 @@ export interface ProjectDetail {
   built: string;
   architecture?: string[];
   features?: string[];
+  /** Pictures of the product itself, shown with sample data. */
+  gallery?: { src: string; caption: string }[];
   stack: string[];
 }
 
@@ -39,6 +41,38 @@ export const projectDetails: Record<string, ProjectDetail> = {
     stack: ["Next.js", "TypeScript", "Expo / React Native", "Supabase", "PostgreSQL", "Turborepo"],
   },
   "01": {
+    category: "Full-stack · Gamified",
+    subtitle: "Personal growth app for web and Android",
+    year: "2026",
+    team: "Solo",
+    problem:
+      "Study, habits, interview practice and plans live in separate apps and notebooks, so it is hard to see what was actually done over weeks and months.",
+    built:
+      "One private app that plans the day, records the work and shows it back. XP, levels, streaks and quests are calculated from the records, so there is no invented score to drift out of step.",
+    architecture: [
+      "Next.js App Router with server actions on Supabase Postgres, where row level security keeps each account to its own data.",
+      "Multi-step writes run inside SQL functions, so they succeed or fail together.",
+      "Review cards are scheduled with FSRS spaced repetition and can be reviewed offline.",
+      "Unit, database and Playwright browser tests run in GitHub Actions.",
+    ],
+    features: [
+      "Daily plan, focus timer and goals",
+      "Coding problem log, skill tree and reviews",
+      "Interview practice and puzzles",
+      "Habits, journal, notes and career tracking",
+      "Character shop bought with earned gems",
+      "Installable Android app",
+    ],
+    gallery: [
+      { src: "/screenshots/climbxp-today.webp", caption: "Today: the daily plan" },
+      { src: "/screenshots/climbxp-goals.webp", caption: "Goals: today's progress" },
+      { src: "/screenshots/climbxp-dsa.webp", caption: "DSA problem log" },
+      { src: "/screenshots/climbxp-quests.webp", caption: "Daily and weekly quests" },
+      { src: "/screenshots/climbxp-activity.webp", caption: "Activity history" },
+    ],
+    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Vitest", "Playwright"],
+  },
+  "02": {
     category: "AI · RAG",
     subtitle: "Question answering over the Bhagavad Gita, Ramayana and Mahabharata",
     year: "2025",
@@ -60,7 +94,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
     stack: ["Python", "Flask", "FAISS", "Mistral", "Groq", "Gemini"],
   },
-  "02": {
+  "03": {
     category: "Healthcare · AI",
     subtitle: "Consultation recordings turned into clinical drafts",
     year: "2026",
@@ -81,7 +115,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
     stack: ["Next.js", "Express", "Supabase", "Gemini", "TypeScript"],
   },
-  "03": {
+  "04": {
     category: "AI · RAG platform",
     subtitle: "Cited answers from an institution's own documents",
     year: "2026",
@@ -103,7 +137,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
     stack: ["Python", "FastAPI", "Qdrant", "PostgreSQL", "Gemini", "React"],
   },
-  "04": {
+  "05": {
     category: "Developer analytics",
     subtitle: "GitHub activity of Sitare University students",
     year: "2026",
@@ -124,7 +158,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
     stack: ["React", "Express", "PostgreSQL", "Drizzle", "Gemini"],
   },
-  "05": {
+  "06": {
     category: "AI agent",
     subtitle: "A tool-calling agent for campus questions",
     year: "2026",
@@ -145,7 +179,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
     stack: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript", "Docker"],
   },
-  "06": {
+  "07": {
     category: "Healthcare · Multi-tenant",
     subtitle: "Patient management for hospital groups and clinics",
     year: "2026",
@@ -166,7 +200,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
     stack: ["React", "Express", "Prisma", "PostgreSQL", "TypeScript"],
   },
-  "07": {
+  "08": {
     category: "AI · Careers",
     subtitle: "Resume scoring with job matching",
     year: "2026",
@@ -187,7 +221,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
     stack: ["React", "Express", "PostgreSQL", "Drizzle", "Gemini"],
   },
-  "08": {
+  "09": {
     category: "Language tooling",
     subtitle: "Browser IDE for the ZARA mini language",
     year: "2026",
@@ -203,7 +237,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     features: ["Line-numbered editor with shortcuts", "Output, variables and AST tabs", "Example programs", "Run history per session"],
     stack: ["Java", "Spring Boot", "React", "TypeScript", "Docker"],
   },
-  "09": {
+  "10": {
     category: "Full-stack · Analytics",
     subtitle: "LeetCode progress for a student cohort",
     year: "2025",
@@ -223,7 +257,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
     stack: ["React", "Express", "PostgreSQL", "Drizzle", "Supabase"],
   },
-  "10": {
+  "11": {
     category: "Data visualisation",
     subtitle: "Air quality monitoring and city comparison",
     year: "2025",
@@ -234,7 +268,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     features: ["Live AQI view", "Heatmap and interactive map", "City comparison", "Most polluted rankings"],
     stack: ["Python", "Flask", "Pandas", "JavaScript", "Chart.js"],
   },
-  "11": {
+  "12": {
     category: "Programming contests",
     subtitle: "Self-hosted contest platform",
     problem: "Running a coding contest needs a judge, hidden tests and a live view for the host.",
@@ -243,7 +277,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     features: ["In-browser Java and Python", "Hidden test judging", "Live leaderboard", "Host dashboard"],
     stack: ["Python", "Java", "JavaScript", "HTML/CSS"],
   },
-  "12": {
+  "13": {
     category: "Learning tools",
     subtitle: "Practice exams for Git, Docker, CI and database migrations",
     problem: "Reading about tools is not the same as running the commands under exam conditions.",
